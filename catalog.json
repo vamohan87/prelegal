@@ -1,0 +1,62 @@
+[
+  {
+    "name": "AI Addendum",
+    "description": "Standard terms added to an existing agreement to cover a product's AI features: model training limits, ownership of input and output, personal data and AI disclaimers.",
+    "filename": "AI-Addendum.md"
+  },
+  {
+    "name": "Business Associate Agreement",
+    "description": "Terms for a provider handling protected health information (PHI): permitted uses, safeguards, subcontractors, breach notification and termination.",
+    "filename": "BAA.md"
+  },
+  {
+    "name": "Cloud Service Agreement",
+    "description": "Standard terms for selling and buying a cloud or SaaS product: access, restrictions, privacy and security, payment, term, warranties and related legal terms.",
+    "filename": "CSA.md"
+  },
+  {
+    "name": "Data Processing Agreement",
+    "description": "Terms for processing personal data on a customer's behalf: processor and subprocessor roles, international transfers, security incidents, audits and deletion.",
+    "filename": "DPA.md"
+  },
+  {
+    "name": "Design Partner Agreement",
+    "description": "Agreement giving an early partner access to a product in development in exchange for feedback, covering fees, confidentiality and intellectual property.",
+    "filename": "design-partner-agreement.md"
+  },
+  {
+    "name": "Mutual Non-Disclosure Agreement - Cover Page",
+    "description": "Cover page to fill in for the Mutual NDA: purpose, effective date, term, confidentiality period, governing law, modifications and signatures.",
+    "filename": "Mutual-NDA-coverpage.md"
+  },
+  {
+    "name": "Mutual Non-Disclosure Agreement - Standard Terms",
+    "description": "Standard terms for two parties sharing confidential information: use and protection, exceptions, term, return or destruction and governing law. Used with the cover page.",
+    "filename": "Mutual-NDA.md"
+  },
+  {
+    "name": "Professional Services Agreement",
+    "description": "Terms for delivering professional services under statements of work: acceptance, subcontractors, intellectual property in deliverables, payment, term and warranties.",
+    "filename": "psa.md"
+  },
+  {
+    "name": "Partnership Agreement",
+    "description": "Terms for a business partnership: each party's obligations, payment, trademark licence, escalation, termination, liability and indemnification.",
+    "filename": "Partnership-Agreement.md"
+  },
+  {
+    "name": "Pilot Agreement",
+    "description": "Terms for a time-limited trial of a product before a definitive agreement: access and licence, termination, disclaimers, liability limits and confidentiality.",
+    "filename": "Pilot-Agreement.md"
+  },
+  {
+    "name": "Service Level Agreement",
+    "description": "Uptime and response time targets for a cloud service, with service credits, termination rights and exclusions.",
+    "filename": "sla.md"
+  },
+  {
+    "name": "Software License Agreement",
+    "description": "Standard terms for licensing software to a customer: licence grant, restrictions, updates, payment, term, warranties and related legal terms.",
+    "filename": "Software-License-Agreement.md"
+  }
+]

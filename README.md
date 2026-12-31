@@ -18,3 +18,5 @@ Setup and usage instructions will be added once there is code to run.
 ## License
 
 Released under the [MIT License](LICENSE).
+
+The exception is [templates/](templates/), which holds Common Paper agreement templates licensed under [CC BY 4.0](templates/LICENSE.txt). They are listed in [catalog.json](catalog.json).
