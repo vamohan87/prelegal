@@ -2,6 +2,8 @@
 
 Prelegal is at an early stage. The repository does not contain any application code yet.
 
+**Status:** In progress. Expected to be completed in 2 days, by 2 January 2027.
+
 ## Getting started
 
 Clone the repository:
