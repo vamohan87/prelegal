@@ -1,6 +1,6 @@
 # Prelegal
 
-Prelegal is at an early stage. The repository does not contain any application code yet.
+Prelegal is at an early stage. It currently has a prototype Mutual NDA creator, in [frontend/](frontend/).
 
 **Status:** In progress. Expected to be completed in 2 days, by 2 January 2027.
 
@@ -13,7 +13,7 @@ git clone https://github.com/vamohan87/prelegal.git
 cd prelegal
 ```
 
-Setup and usage instructions will be added once there is code to run.
+To run the app, see [frontend/README.md](frontend/README.md).
 
 ## License
 
