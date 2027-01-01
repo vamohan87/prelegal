@@ -13,6 +13,8 @@ class Settings:
     static_dir: Path
     # Left out of repr so that it cannot end up in a log.
     openrouter_api_key: str | None = field(default=None, repr=False)
+    documents_dir: Path = REPO_ROOT / "documents"
+    catalog_path: Path = REPO_ROOT / "catalog.json"
 
     @classmethod
     def from_env(cls) -> "Settings":

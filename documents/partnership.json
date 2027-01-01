@@ -1,0 +1,185 @@
+{
+  "id": "partnership",
+  "title": "Partnership Agreement",
+  "template": "Partnership-Agreement.md",
+  "roles": [
+    "Company",
+    "Partner"
+  ],
+  "version": "1.2",
+  "sourceUrl": "https://commonpaper.com/standards/partnership-agreement/1.2/",
+  "fields": [
+    {
+      "key": "obligations",
+      "label": "Obligations",
+      "type": "text",
+      "help": "each party's obligations",
+      "question": "What will each party do in the partnership?",
+      "terms": [
+        "Obligations"
+      ]
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the agreement starts, as YYYY-MM-DD",
+      "question": "What date should the agreement take effect?",
+      "terms": [
+        "Effective Date"
+      ]
+    },
+    {
+      "key": "endDate",
+      "label": "End Date",
+      "type": "date",
+      "help": "end date, as YYYY-MM-DD",
+      "question": "When should the partnership end?",
+      "terms": [
+        "End Date"
+      ]
+    },
+    {
+      "key": "territory",
+      "label": "Territory",
+      "type": "text",
+      "help": "territory",
+      "question": "In which territory does the partnership operate?",
+      "terms": [
+        "Territory"
+      ]
+    },
+    {
+      "key": "paymentProcess",
+      "label": "Payment Process",
+      "type": "text",
+      "help": "fees and how they are invoiced and paid",
+      "question": "How will payment work (amounts, invoicing and timing)?",
+      "terms": [
+        "Payment Process"
+      ]
+    },
+    {
+      "key": "paymentSchedule",
+      "label": "Payment Schedule",
+      "type": "text",
+      "help": "payment schedule",
+      "question": "When will payments be made?",
+      "terms": [
+        "Payment Schedule"
+      ]
+    },
+    {
+      "key": "brandGuidelines",
+      "label": "Brand Guidelines",
+      "type": "text",
+      "help": "brand guidelines",
+      "question": "Which brand guidelines apply to trademark use?",
+      "terms": [
+        "Brand Guidelines"
+      ]
+    },
+    {
+      "key": "dpa",
+      "label": "DPA",
+      "type": "text",
+      "help": "the data processing agreement, if any",
+      "question": "Is there a data processing agreement? If so, which one?",
+      "terms": [
+        "DPA"
+      ]
+    },
+    {
+      "key": "additionalWarranties",
+      "label": "Additional Warranties",
+      "type": "text",
+      "help": "warranties beyond those in the standard terms",
+      "question": "Are there any additional warranties?",
+      "terms": [
+        "Additional Warranties"
+      ]
+    },
+    {
+      "key": "generalCapAmount",
+      "label": "General Cap Amount",
+      "type": "text",
+      "help": "the general liability limit, such as \"fees paid in the prior 12 months\"",
+      "question": "What should the general limit on each party's liability be?",
+      "terms": [
+        "General Cap Amount"
+      ]
+    },
+    {
+      "key": "increasedClaims",
+      "label": "Increased Claims",
+      "type": "text",
+      "help": "claims subject to the increased cap, such as data protection breaches",
+      "question": "Which kinds of claims should have a higher liability limit?",
+      "terms": [
+        "Increased Claims"
+      ]
+    },
+    {
+      "key": "increasedCapAmount",
+      "label": "Increased Cap Amount",
+      "type": "text",
+      "help": "the higher limit for the increased claims",
+      "question": "What higher liability limit applies to the increased claims?",
+      "terms": [
+        "Increased Cap Amount"
+      ]
+    },
+    {
+      "key": "unlimitedClaims",
+      "label": "Unlimited Claims",
+      "type": "text",
+      "help": "claims with no liability limit",
+      "question": "Should any kinds of claims have no liability limit?",
+      "terms": [
+        "Unlimited Claims"
+      ]
+    },
+    {
+      "key": "companyCoveredClaims",
+      "label": "Company Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Company indemnifies against",
+      "question": "Which claims against the other party should the Company cover (indemnify)?",
+      "terms": [
+        "Company Covered Claims",
+        "Company Covered Claim"
+      ]
+    },
+    {
+      "key": "partnerCoveredClaims",
+      "label": "Partner Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Partner indemnifies against",
+      "question": "Which claims against the other party should the Partner cover (indemnify)?",
+      "terms": [
+        "Partner Covered Claims",
+        "Partner Covered Claim"
+      ]
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "text",
+      "help": "the state or country whose law applies, such as \"Delaware\"",
+      "question": "Which state's or country's law should govern the agreement?",
+      "terms": [
+        "Governing Law"
+      ]
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Chosen Courts",
+      "type": "text",
+      "help": "where disputes are heard, such as \"courts located in New Castle, DE\"",
+      "question": "Which courts should hear any disputes?",
+      "terms": [
+        "Chosen Courts"
+      ]
+    }
+  ]
+}

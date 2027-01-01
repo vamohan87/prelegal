@@ -64,6 +64,32 @@ These are known gaps rather than observed errors.
 - The model's answers vary, and no automated test calls it. It was checked by hand in headless Chrome.
 - If Cerebras is unavailable, OpenRouter may use another provider, which has not been tried.
 
+## PL-6: All document types (1 January 2027)
+
+### Resolved
+
+| # | Issue | Found by | Cause | Resolution | Regression test |
+|---|---|---|---|---|---|
+| 1 | Sub-items "a." and "i." ran into the paragraph above, and DPA's showed raw HTML as a code block | Reading the templates | Markdown does not read letters as list markers | `renderTerms` turns them into list items that keep their letter | `documents.test.ts` |
+| 2 | Live requests failed with 402 Payment Required after two turns | Calling the real model | With no `max_tokens`, OpenRouter reserves credit for the longest possible answer | Capped at 4000 tokens | `test_chat.py` |
+| 3 | The model skipped up to 13 blanks the user had not asked to skip | Calling the real model | It filled the `skip` list with every blank | Prompt tightened; skips count only if the message has words such as "skip" | `test_chat.py` |
+| 4 | Company names such as "Provider Co" and "please provide the state" were stored as values | Calling the real model | The model invented placeholders | Prompt forbids them; not enforced by code | None |
+| 5 | The list of documents followed a reply that already named the closest one | Calling the real model | The model named it in the reply but left `document` null | The list is added only if no document is named | `test_chat.py` |
+| 6 | Agreeing to an offered document did not always switch to it | Calling the real model | The model marked the "yes" as another unsupported request | Prompt rule added | None |
+| 7 | Values already mentioned were lost when a document was chosen | Calling the real model | The second call did not know its fields were still empty | That call is told so | `test_chat.py` |
+| 8 | The Pilot Agreement had no blank for fees, nor the Software License for support services | Code review | Neither is highlighted in its template | Added both fields | None |
+| 9 | Pilot and SLA terms ask for an Order Form, but the generated page was only a "Cover Page" | Code review | One generic intro for all documents | Those cover pages say they are the Order Form | `DocumentCreator.test.tsx` |
+| 10 | DPA, PSA and Design Partner attribution had no link to the source | Code review | Their templates state no address | Link to Common Paper's repository | `documents.test.ts` |
+| 11 | Replies such as "TBD" or "next" did not skip a blank | Code review | Missing from the skip words | Added them | `test_chat.py` |
+
+### Open limitations
+
+- The model can still miss a value, invent one or repeat a question. Check the preview.
+- Skip words are English only.
+- Party details carry over by position, so a company can land in the wrong role; the reply says which it took.
+- The field labels and questions in `documents/` and the generated cover pages have had no legal review.
+- Of the 11 documents, only the NDA and DPA previews have been checked by eye in a browser.
+
 ## Adding an entry
 
 Add a row with what went wrong, how it was found, the cause, the fix and the test that would catch it again. Use "None" if there is no test.

@@ -1,0 +1,172 @@
+{
+  "id": "mutual-nda",
+  "title": "Mutual Non-Disclosure Agreement",
+  "template": "Mutual-NDA.md",
+  "roles": [
+    "Party 1",
+    "Party 2"
+  ],
+  "version": "1.1",
+  "sourceUrl": "https://commonpaper.com/standards/mutual-nda/1.1/",
+  "shortTitle": "Mutual NDA",
+  "intro": [
+    [
+      {
+        "text": "This Mutual Non-Disclosure Agreement (the “MNDA”) consists of: (1) this Cover Page (“"
+      },
+      {
+        "text": "Cover Page",
+        "bold": true
+      },
+      {
+        "text": "”) and (2) the Common Paper Mutual NDA Standard Terms Version 1.1 (“"
+      },
+      {
+        "text": "Standard Terms",
+        "bold": true
+      },
+      {
+        "text": "”) identical to those posted at "
+      },
+      {
+        "text": "commonpaper.com/standards/mutual-nda/1.1",
+        "href": "https://commonpaper.com/standards/mutual-nda/1.1"
+      },
+      {
+        "text": ". Any modifications of the Standard Terms should be made on the Cover Page, which will control over conflicts with the Standard Terms."
+      }
+    ]
+  ],
+  "closing": "By signing this Cover Page, each party agrees to enter into this MNDA as of the Effective Date.",
+  "fields": [
+    {
+      "key": "purpose",
+      "label": "Purpose",
+      "type": "text",
+      "help": "how confidential information may be used",
+      "question": "What is the purpose of sharing confidential information?",
+      "terms": [
+        "Purpose"
+      ],
+      "section": "Purpose",
+      "hint": "How Confidential Information may be used",
+      "default": "Evaluating whether to enter into a business relationship with the other party."
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the MNDA starts, as YYYY-MM-DD",
+      "question": "What date should the MNDA take effect?",
+      "terms": [
+        "Effective Date"
+      ],
+      "section": "Effective Date",
+      "default": "$today"
+    },
+    {
+      "key": "mndaTerm",
+      "label": "MNDA Term",
+      "type": "choice",
+      "help": "\"expires\" after mndaTermYears, or \"until-terminated\"",
+      "question": "Should the MNDA expire after a set time, or continue until terminated?",
+      "terms": [
+        "MNDA Term"
+      ],
+      "section": "MNDA Term",
+      "hint": "The length of this MNDA",
+      "default": "expires",
+      "options": [
+        {
+          "value": "expires",
+          "text": "Expires {mndaTermYears} from Effective Date."
+        },
+        {
+          "value": "until-terminated",
+          "text": "Continues until terminated in accordance with the terms of the MNDA."
+        }
+      ]
+    },
+    {
+      "key": "mndaTermYears",
+      "label": "MNDA term in years",
+      "type": "years",
+      "help": "whole number of years, such as \"2\"",
+      "question": "How many years should the MNDA last?",
+      "within": "mndaTerm",
+      "selects": {
+        "mndaTerm": "expires"
+      },
+      "default": "1"
+    },
+    {
+      "key": "confidentialityTerm",
+      "label": "Term of Confidentiality",
+      "type": "choice",
+      "help": "\"years\" (confidentialityYears) or \"perpetuity\"",
+      "question": "Should confidentiality last a set number of years, or in perpetuity?",
+      "terms": [
+        "Term of Confidentiality"
+      ],
+      "section": "Term of Confidentiality",
+      "hint": "How long Confidential Information is protected",
+      "default": "years",
+      "options": [
+        {
+          "value": "years",
+          "text": "{confidentialityYears} from Effective Date, but in the case of trade secrets until Confidential Information is no longer considered a trade secret under applicable laws."
+        },
+        {
+          "value": "perpetuity",
+          "text": "In perpetuity."
+        }
+      ]
+    },
+    {
+      "key": "confidentialityYears",
+      "label": "Confidentiality period in years",
+      "type": "years",
+      "help": "whole number of years, such as \"3\"",
+      "question": "For how many years should information stay confidential?",
+      "within": "confidentialityTerm",
+      "selects": {
+        "confidentialityTerm": "years"
+      },
+      "default": "1"
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "text",
+      "help": "the US state whose law applies, as a bare name such as \"Delaware\"",
+      "question": "Which US state's law should govern?",
+      "terms": [
+        "Governing Law"
+      ],
+      "section": "Governing Law & Jurisdiction",
+      "placeholder": "Fill in state"
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Jurisdiction",
+      "type": "text",
+      "help": "where disputes are heard, such as \"courts located in New Castle, DE\"",
+      "question": "Where should disputes be heard?",
+      "terms": [
+        "Jurisdiction"
+      ],
+      "section": "Governing Law & Jurisdiction",
+      "placeholder": "Fill in city or county and state"
+    },
+    {
+      "key": "modifications",
+      "label": "MNDA modifications",
+      "type": "text",
+      "help": "changes to the standard terms; give the complete new text",
+      "question": "Are there any changes to the standard terms?",
+      "section": "MNDA Modifications",
+      "emptyText": "None.",
+      "optional": true
+    }
+  ]
+}

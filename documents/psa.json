@@ -1,0 +1,242 @@
+{
+  "id": "psa",
+  "title": "Professional Services Agreement",
+  "template": "psa.md",
+  "roles": [
+    "Provider",
+    "Customer"
+  ],
+  "attributionUrl": "https://github.com/CommonPaper/PSA",
+  "fields": [
+    {
+      "key": "services",
+      "label": "Services",
+      "type": "text",
+      "help": "short description of the services",
+      "question": "What services will be provided?"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the agreement starts, as YYYY-MM-DD",
+      "question": "What date should the agreement take effect?",
+      "terms": [
+        "Effective Date"
+      ]
+    },
+    {
+      "key": "sowTerm",
+      "label": "SOW Term",
+      "type": "text",
+      "help": "term of the statement of work",
+      "question": "How long does the statement of work run?",
+      "terms": [
+        "SOW Term"
+      ]
+    },
+    {
+      "key": "deliverables",
+      "label": "Deliverables",
+      "type": "text",
+      "help": "the work products",
+      "question": "What deliverables will be produced?",
+      "terms": [
+        "Deliverables",
+        "Deliverable"
+      ]
+    },
+    {
+      "key": "customerObligations",
+      "label": "Customer Obligations",
+      "type": "text",
+      "help": "customer's obligations",
+      "question": "What must the customer provide or do?",
+      "terms": [
+        "Customer Obligations"
+      ]
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "type": "text",
+      "help": "fees for the services",
+      "question": "What are the fees?",
+      "terms": [
+        "Fees"
+      ]
+    },
+    {
+      "key": "paymentPeriod",
+      "label": "Payment Period",
+      "type": "text",
+      "help": "such as \"30 days\"",
+      "question": "How long does the customer have to pay an invoice?",
+      "terms": [
+        "Payment Period"
+      ]
+    },
+    {
+      "key": "rejectionPeriod",
+      "label": "Rejection Period",
+      "type": "text",
+      "help": "such as \"10 days\"",
+      "question": "How long does the customer have to reject a deliverable?",
+      "terms": [
+        "Rejection Period"
+      ]
+    },
+    {
+      "key": "resubmissionPeriod",
+      "label": "Resubmission Period",
+      "type": "text",
+      "help": "such as \"10 days\"",
+      "question": "How long does the provider have to resubmit a rejected deliverable?",
+      "terms": [
+        "Resubmission Period"
+      ]
+    },
+    {
+      "key": "timeOfAssignment",
+      "label": "Time of Assignment",
+      "type": "text",
+      "help": "such as \"on full payment\"",
+      "question": "When do rights in the deliverables pass to the customer?",
+      "terms": [
+        "Time of Assignment"
+      ]
+    },
+    {
+      "key": "customerPolicies",
+      "label": "Customer Policies",
+      "type": "text",
+      "help": "policies",
+      "question": "Are there customer policies the provider must follow?",
+      "terms": [
+        "Customer Policies"
+      ]
+    },
+    {
+      "key": "securityPolicy",
+      "label": "Security Policy",
+      "type": "text",
+      "help": "the security policy that applies",
+      "question": "Which security policy should the provider follow?",
+      "terms": [
+        "Security Policy"
+      ]
+    },
+    {
+      "key": "dpa",
+      "label": "DPA",
+      "type": "text",
+      "help": "the data processing agreement, if any",
+      "question": "Is there a data processing agreement? If so, which one?",
+      "terms": [
+        "DPA"
+      ]
+    },
+    {
+      "key": "insuranceMinimums",
+      "label": "Insurance Minimums",
+      "type": "text",
+      "help": "insurance minimums",
+      "question": "What minimum insurance must the provider carry?",
+      "terms": [
+        "Insurance Minimums"
+      ]
+    },
+    {
+      "key": "additionalWarranties",
+      "label": "Additional Warranties",
+      "type": "text",
+      "help": "warranties beyond those in the standard terms",
+      "question": "Are there any additional warranties?",
+      "terms": [
+        "Additional Warranties"
+      ]
+    },
+    {
+      "key": "generalCapAmount",
+      "label": "General Cap Amount",
+      "type": "text",
+      "help": "the general liability limit, such as \"fees paid in the prior 12 months\"",
+      "question": "What should the general limit on each party's liability be?",
+      "terms": [
+        "General Cap Amount"
+      ]
+    },
+    {
+      "key": "increasedClaims",
+      "label": "Increased Claims",
+      "type": "text",
+      "help": "claims subject to the increased cap, such as data protection breaches",
+      "question": "Which kinds of claims should have a higher liability limit?",
+      "terms": [
+        "Increased Claims"
+      ]
+    },
+    {
+      "key": "increasedCapAmount",
+      "label": "Increased Cap Amount",
+      "type": "text",
+      "help": "the higher limit for the increased claims",
+      "question": "What higher liability limit applies to the increased claims?",
+      "terms": [
+        "Increased Cap Amount"
+      ]
+    },
+    {
+      "key": "unlimitedClaims",
+      "label": "Unlimited Claims",
+      "type": "text",
+      "help": "claims with no liability limit",
+      "question": "Should any kinds of claims have no liability limit?",
+      "terms": [
+        "Unlimited Claims"
+      ]
+    },
+    {
+      "key": "providerCoveredClaims",
+      "label": "Provider Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Provider indemnifies against",
+      "question": "Which claims against the other party should the Provider cover (indemnify)?",
+      "terms": [
+        "Provider Covered Claims",
+        "Provider Covered Claim"
+      ]
+    },
+    {
+      "key": "customerCoveredClaims",
+      "label": "Customer Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Customer indemnifies against",
+      "question": "Which claims against the other party should the Customer cover (indemnify)?",
+      "terms": [
+        "Customer Covered Claims",
+        "Customer Covered Claim"
+      ]
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "text",
+      "help": "the state or country whose law applies, such as \"Delaware\"",
+      "question": "Which state's or country's law should govern the agreement?",
+      "terms": [
+        "Governing Law"
+      ]
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Chosen Courts",
+      "type": "text",
+      "help": "where disputes are heard, such as \"courts located in New Castle, DE\"",
+      "question": "Which courts should hear any disputes?",
+      "terms": [
+        "Chosen Courts"
+      ]
+    }
+  ]
+}

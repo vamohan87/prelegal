@@ -1,20 +1,22 @@
-"""The AI chat that fills in a document. It keeps no state between requests."""
+"""The AI chat that drafts a document. It keeps no state between requests."""
 
 import json
 import logging
 from datetime import date
-from typing import Any, Literal
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
+from app import drafting
+from app.documents import Definition
 from app.llm import LLMError, complete_structured
-from app.nda import NdaTurn, NdaUpdates, clean, system_prompt
 
 # Each request costs money, so its size is capped.
 MAX_MESSAGES = 50
 MAX_MESSAGE_LENGTH = 8000
-MAX_FIELDS_LENGTH = 20_000
+MAX_VALUES_LENGTH = 20_000
+MAX_SKIPPED = 200
 
 logger = logging.getLogger("uvicorn.error")
 router = APIRouter()
@@ -28,21 +30,28 @@ class Message(BaseModel):
 
 class ChatRequest(BaseModel):
     messages: list[Message] = Field(min_length=1, max_length=MAX_MESSAGES)
-    fields: dict[str, Any]
+    # The id of the document being drafted, if one has been chosen.
+    document: str | None = None
+    # What the user has given so far, across all documents.
+    values: dict[str, str]
+    skipped: list[str] = Field(default=[], max_length=MAX_SKIPPED)
     # The user's local date, which the server cannot know.
     today: date
 
-    @field_validator("fields")
+    @field_validator("values")
     @classmethod
-    def limit_size(cls, fields: dict[str, Any]) -> dict[str, Any]:
-        if len(json.dumps(fields)) > MAX_FIELDS_LENGTH:
-            raise ValueError("fields are too long")
-        return fields
+    def limit_size(cls, values: dict[str, str]) -> dict[str, str]:
+        if len(json.dumps(values)) > MAX_VALUES_LENGTH:
+            raise ValueError("values are too long")
+        return values
 
 
 class ChatResponse(BaseModel):
     reply: str
-    updates: NdaUpdates
+    document: str | None
+    # "" empties a field.
+    updates: list[drafting.Change]
+    skipped: list[str]
 
 
 @router.post("/chat")
@@ -51,21 +60,63 @@ def chat(body: ChatRequest, request: Request) -> ChatResponse:
     api_key = request.app.state.settings.openrouter_api_key
     if not api_key:
         raise HTTPException(503, "AI chat is not configured on this server.")
+    documents: dict[str, Definition] = request.app.state.documents
+    if body.document is not None and body.document not in documents:
+        raise HTTPException(422, "Unknown document.")
 
-    messages = [
-        {"role": "system", "content": system_prompt(json.dumps(body.fields), body.today)},
-        *(message.model_dump() for message in body.messages),
-    ]
-    try:
-        turn = complete_structured(messages, NdaTurn, api_key)
-    except LLMError:
-        logger.exception("The AI request failed")
-        raise HTTPException(502, "The AI service failed. Please try again.") from None
+    history = [message.model_dump() for message in body.messages]
+    skipped = set(body.skipped)
 
-    updates, rejected = clean(turn.updates)
-    # An empty reply would be rejected when the client sends it back as history.
-    reply = turn.reply.strip() or "Please check the preview, or tell me more."
-    if rejected:
-        # Otherwise the reply claims a change that the preview does not show.
-        reply += f"\n\nI could not apply the {' or '.join(rejected)}. Please give it again."
-    return ChatResponse(reply=reply, updates=updates)
+    def ask(document: Definition | None, just_chosen: bool = False):
+        keys = document.labels() if document else {}
+        values = {key: value for key, value in body.values.items() if key in keys}
+        prompt = drafting.system_prompt(
+            documents, document, values, skipped, body.today, just_chosen
+        )
+        messages = [{"role": "system", "content": prompt}, *history]
+        model = drafting.turn_model(document, list(documents))
+        try:
+            return complete_structured(messages, model, api_key)
+        except LLMError:
+            logger.exception("The AI request failed")
+            raise HTTPException(502, "The AI service failed. Please try again.") from None
+
+    document = documents[body.document] if body.document else None
+    turn = ask(document)
+    switched = (
+        not turn.unsupported and turn.document is not None and turn.document != body.document
+    )
+    if switched:
+        # Asked again with the new document's fields, so that values the user has
+        # already mentioned are picked up.
+        document = documents[turn.document]
+        turn = ask(document, just_chosen=True)
+
+    changes, rejected = drafting.clean(document, turn) if document else ({}, [])
+    values = {**body.values, **changes}
+    latest = next((m.content for m in reversed(body.messages) if m.role == "user"), "")
+    if document and drafting.allows_skipping(latest):
+        skipped |= set(turn.skip)
+    skipped -= {key for key, value in changes.items() if value}
+
+    if turn.unsupported and not switched:
+        suggestion = documents.get(turn.document) if turn.document != body.document else None
+        reply = drafting.offer(turn.reply, turn.question, suggestion, documents)
+    else:
+        note = drafting.roles_note(document, values) if switched and body.document else ""
+        reply = drafting.follow_up(
+            turn.reply,
+            turn.question,
+            document,
+            values,
+            skipped,
+            rejected,
+            note,
+        )
+
+    return ChatResponse(
+        reply=reply,
+        document=document.id if document else None,
+        updates=[drafting.Change(field=key, value=value) for key, value in changes.items()],
+        skipped=sorted(skipped),
+    )

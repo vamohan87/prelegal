@@ -239,8 +239,24 @@ td {
   margin-bottom: 0.75rem;
 }
 
-.coverpage_link {
+.coverpage_link,
+.keyterms_link,
+.orderform_link,
+.businessterms_link,
+.sow_link,
+.header_2,
+.header_3 {
   font-weight: 600;
+}
+
+/* Sub-items carry their own letters. */
+.standard-terms ul {
+  list-style: none;
+  padding-left: 1.5rem;
+}
+
+.catalog {
+  padding-left: 1.5rem;
 }
 
 @media (max-width: 50rem) {

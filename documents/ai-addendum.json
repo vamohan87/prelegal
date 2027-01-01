@@ -1,0 +1,67 @@
+{
+  "id": "ai-addendum",
+  "title": "AI Addendum",
+  "template": "AI-Addendum.md",
+  "roles": [
+    "Provider",
+    "Customer"
+  ],
+  "version": "1.0",
+  "sourceUrl": "https://commonpaper.com/standards/ai-addendum/1.0/",
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement",
+      "type": "text",
+      "help": "the existing agreement these terms are added to, by title and date",
+      "question": "Which existing agreement do these terms sit under (its title and date)?"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the agreement starts, as YYYY-MM-DD",
+      "question": "What date should the agreement take effect?"
+    },
+    {
+      "key": "trainingData",
+      "label": "Training Data",
+      "type": "text",
+      "help": "data the provider may use to train models, or \"None\"",
+      "question": "May the provider train AI models on your data? If so, on which data?",
+      "terms": [
+        "Training Data"
+      ]
+    },
+    {
+      "key": "trainingPurposes",
+      "label": "Training Purposes",
+      "type": "text",
+      "help": "permitted training purposes",
+      "question": "For what purposes may that training be done?",
+      "terms": [
+        "Training Purposes"
+      ]
+    },
+    {
+      "key": "trainingRestrictions",
+      "label": "Training Restrictions",
+      "type": "text",
+      "help": "limits on training",
+      "question": "What restrictions apply to training?",
+      "terms": [
+        "Training Restrictions"
+      ]
+    },
+    {
+      "key": "improvementRestrictions",
+      "label": "Improvement Restrictions",
+      "type": "text",
+      "help": "limits on non-training improvement",
+      "question": "What limits apply to using data to improve the product without training?",
+      "terms": [
+        "Improvement Restrictions"
+      ]
+    }
+  ]
+}

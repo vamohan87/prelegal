@@ -1,0 +1,79 @@
+{
+  "id": "design-partner",
+  "title": "Design Partner Agreement",
+  "template": "design-partner-agreement.md",
+  "roles": [
+    "Provider",
+    "Partner"
+  ],
+  "attributionUrl": "https://github.com/CommonPaper/Design-Partner-Agreement",
+  "fields": [
+    {
+      "key": "product",
+      "label": "Product",
+      "type": "text",
+      "help": "name or short description of the product in development",
+      "question": "What product in development does this agreement cover?"
+    },
+    {
+      "key": "program",
+      "label": "Program",
+      "type": "text",
+      "help": "name or description of the program",
+      "question": "What is the design partner program about?",
+      "terms": [
+        "Program"
+      ]
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the agreement starts, as YYYY-MM-DD",
+      "question": "What date should the agreement take effect?",
+      "terms": [
+        "Effective Date"
+      ]
+    },
+    {
+      "key": "term",
+      "label": "Term",
+      "type": "text",
+      "help": "such as \"6 months\"",
+      "question": "How long should the agreement run?",
+      "terms": [
+        "Term"
+      ]
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "type": "text",
+      "help": "fees, or \"None\"",
+      "question": "Will the partner pay any fees?",
+      "terms": [
+        "Fees"
+      ]
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "text",
+      "help": "the state or country whose law applies, such as \"Delaware\"",
+      "question": "Which state's or country's law should govern the agreement?",
+      "terms": [
+        "Governing Law"
+      ]
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Chosen Courts",
+      "type": "text",
+      "help": "where disputes are heard, such as \"courts located in New Castle, DE\"",
+      "question": "Which courts should hear any disputes?",
+      "terms": [
+        "Chosen Courts"
+      ]
+    }
+  ]
+}

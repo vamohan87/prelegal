@@ -1,0 +1,78 @@
+{
+  "id": "pilot",
+  "title": "Pilot Agreement",
+  "template": "Pilot-Agreement.md",
+  "roles": [
+    "Provider",
+    "Customer"
+  ],
+  "version": "1.1",
+  "sourceUrl": "https://commonpaper.com/standards/pilot-agreement/1.1/",
+  "orderForm": true,
+  "fields": [
+    {
+      "key": "product",
+      "label": "Product",
+      "type": "text",
+      "help": "name or short description of the product",
+      "question": "What product does this agreement cover?"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the agreement starts, as YYYY-MM-DD",
+      "question": "What date should the agreement take effect?",
+      "terms": [
+        "Effective Date"
+      ]
+    },
+    {
+      "key": "pilotPeriod",
+      "label": "Pilot Period",
+      "type": "text",
+      "help": "such as \"90 days\"",
+      "question": "How long should the pilot last?",
+      "terms": [
+        "Pilot Period"
+      ]
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "type": "text",
+      "help": "fees for the pilot, or \"None\"",
+      "question": "Are there any fees for the pilot?"
+    },
+    {
+      "key": "generalCapAmount",
+      "label": "General Cap Amount",
+      "type": "text",
+      "help": "the general liability limit, such as \"fees paid in the prior 12 months\"",
+      "question": "What should the general limit on each party's liability be?",
+      "terms": [
+        "General Cap Amount"
+      ]
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "text",
+      "help": "the state or country whose law applies, such as \"Delaware\"",
+      "question": "Which state's or country's law should govern the agreement?",
+      "terms": [
+        "Governing Law"
+      ]
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Chosen Courts",
+      "type": "text",
+      "help": "where disputes are heard, such as \"courts located in New Castle, DE\"",
+      "question": "Which courts should hear any disputes?",
+      "terms": [
+        "Chosen Courts"
+      ]
+    }
+  ]
+}

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mutual NDA Creator",
-  description: "Fill in and download a Common Paper Mutual NDA.",
+  title: "Prelegal",
+  description: "Draft and download Common Paper legal agreements.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

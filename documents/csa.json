@@ -1,0 +1,140 @@
+{
+  "id": "csa",
+  "title": "Cloud Service Agreement",
+  "template": "CSA.md",
+  "roles": [
+    "Provider",
+    "Customer"
+  ],
+  "version": "3.0",
+  "sourceUrl": "https://commonpaper.com/standards/cloud-service-agreement/3.0/",
+  "fields": [
+    {
+      "key": "product",
+      "label": "Product",
+      "type": "text",
+      "help": "name or short description of the cloud product",
+      "question": "What cloud product does this agreement cover?"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the agreement starts, as YYYY-MM-DD",
+      "question": "What date should the agreement take effect?",
+      "terms": [
+        "Effective Date"
+      ]
+    },
+    {
+      "key": "orderDate",
+      "label": "Order Date",
+      "type": "date",
+      "help": "date of the order, as YYYY-MM-DD",
+      "question": "What is the date of the order?",
+      "terms": [
+        "Order Date"
+      ]
+    },
+    {
+      "key": "subscriptionPeriod",
+      "label": "Subscription Period",
+      "type": "text",
+      "help": "length of each subscription, such as \"12 months\"",
+      "question": "How long should each subscription period last?",
+      "terms": [
+        "Subscription Period",
+        "Subscription Periods"
+      ]
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "type": "text",
+      "help": "fees, invoicing and payment timing",
+      "question": "What are the fees and how are they paid?"
+    },
+    {
+      "key": "nonRenewalNotice",
+      "label": "Non-Renewal Notice Date",
+      "type": "text",
+      "help": "deadline for non-renewal notice, such as \"30 days before the subscription period ends\"",
+      "question": "By when must either side give notice to stop automatic renewal?",
+      "terms": [
+        "Non-Renewal Notice Date"
+      ]
+    },
+    {
+      "key": "technicalSupport",
+      "label": "Technical Support",
+      "type": "text",
+      "help": "support offered",
+      "question": "What technical support is included?",
+      "terms": [
+        "Technical Support"
+      ]
+    },
+    {
+      "key": "generalCapAmount",
+      "label": "General Cap Amount",
+      "type": "text",
+      "help": "the general liability limit, such as \"fees paid in the prior 12 months\"",
+      "question": "What should the general limit on each party's liability be?",
+      "terms": [
+        "General Cap Amount"
+      ]
+    },
+    {
+      "key": "providerCoveredClaims",
+      "label": "Provider Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Provider indemnifies against",
+      "question": "Which claims against the other party should the Provider cover (indemnify)?",
+      "terms": [
+        "Provider Covered Claims",
+        "Provider Covered Claim"
+      ]
+    },
+    {
+      "key": "customerCoveredClaims",
+      "label": "Customer Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Customer indemnifies against",
+      "question": "Which claims against the other party should the Customer cover (indemnify)?",
+      "terms": [
+        "Customer Covered Claims",
+        "Customer Covered Claim"
+      ]
+    },
+    {
+      "key": "dpa",
+      "label": "DPA",
+      "type": "text",
+      "help": "the data processing agreement, if any",
+      "question": "Is there a data processing agreement? If so, which one?",
+      "terms": [
+        "DPA"
+      ]
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "text",
+      "help": "the state or country whose law applies, such as \"Delaware\"",
+      "question": "Which state's or country's law should govern the agreement?",
+      "terms": [
+        "Governing Law"
+      ]
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Chosen Courts",
+      "type": "text",
+      "help": "where disputes are heard, such as \"courts located in New Castle, DE\"",
+      "question": "Which courts should hear any disputes?",
+      "terms": [
+        "Chosen Courts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": "software-license",
+  "title": "Software License Agreement",
+  "template": "Software-License-Agreement.md",
+  "roles": [
+    "Provider",
+    "Customer"
+  ],
+  "version": "1.1",
+  "sourceUrl": "https://commonpaper.com/standards/software-license-agreement/1.1/",
+  "fields": [
+    {
+      "key": "product",
+      "label": "Product",
+      "type": "text",
+      "help": "name or short description of the software",
+      "question": "What software does this agreement cover?"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "help": "when the agreement starts, as YYYY-MM-DD",
+      "question": "What date should the agreement take effect?",
+      "terms": [
+        "Effective Date"
+      ]
+    },
+    {
+      "key": "orderDate",
+      "label": "Order Date",
+      "type": "date",
+      "help": "date of the order, as YYYY-MM-DD",
+      "question": "What is the date of the order?",
+      "terms": [
+        "Order Date"
+      ]
+    },
+    {
+      "key": "subscriptionPeriod",
+      "label": "Subscription Period",
+      "type": "text",
+      "help": "length of each subscription, such as \"12 months\"",
+      "question": "How long should each subscription period last?",
+      "terms": [
+        "Subscription Period",
+        "Subscription Periods"
+      ]
+    },
+    {
+      "key": "permittedUses",
+      "label": "Permitted Uses",
+      "type": "text",
+      "help": "permitted uses",
+      "question": "What may the software be used for?",
+      "terms": [
+        "Permitted Uses"
+      ]
+    },
+    {
+      "key": "licenseLimits",
+      "label": "License Limits",
+      "type": "text",
+      "help": "licence limits",
+      "question": "Are there limits on the licence, such as users or installations?",
+      "terms": [
+        "License Limits"
+      ]
+    },
+    {
+      "key": "supportServices",
+      "label": "Support Services",
+      "type": "text",
+      "help": "support and maintenance services, or \"None\"",
+      "question": "What support and maintenance services are included?"
+    },
+    {
+      "key": "paymentProcess",
+      "label": "Payment Process",
+      "type": "text",
+      "help": "fees and how they are invoiced and paid",
+      "question": "How will payment work (amounts, invoicing and timing)?",
+      "terms": [
+        "Payment Process"
+      ]
+    },
+    {
+      "key": "nonRenewalNotice",
+      "label": "Non-Renewal Notice Date",
+      "type": "text",
+      "help": "deadline for non-renewal notice, such as \"30 days before the subscription period ends\"",
+      "question": "By when must either side give notice to stop automatic renewal?",
+      "terms": [
+        "Non-Renewal Notice Date"
+      ]
+    },
+    {
+      "key": "warrantyPeriod",
+      "label": "Warranty Period",
+      "type": "text",
+      "help": "such as \"90 days\"",
+      "question": "How long should the warranty last?",
+      "terms": [
+        "Warranty Period"
+      ]
+    },
+    {
+      "key": "deletionProcedure",
+      "label": "Deletion Procedure",
+      "type": "text",
+      "help": "deletion procedure",
+      "question": "How must the software be deleted when the licence ends?",
+      "terms": [
+        "Deletion Procedure"
+      ]
+    },
+    {
+      "key": "additionalWarranties",
+      "label": "Additional Warranties",
+      "type": "text",
+      "help": "warranties beyond those in the standard terms",
+      "question": "Are there any additional warranties?",
+      "terms": [
+        "Additional Warranties"
+      ]
+    },
+    {
+      "key": "generalCapAmount",
+      "label": "General Cap Amount",
+      "type": "text",
+      "help": "the general liability limit, such as \"fees paid in the prior 12 months\"",
+      "question": "What should the general limit on each party's liability be?",
+      "terms": [
+        "General Cap Amount"
+      ]
+    },
+    {
+      "key": "increasedClaims",
+      "label": "Increased Claims",
+      "type": "text",
+      "help": "claims subject to the increased cap, such as data protection breaches",
+      "question": "Which kinds of claims should have a higher liability limit?",
+      "terms": [
+        "Increased Claims"
+      ]
+    },
+    {
+      "key": "increasedCapAmount",
+      "label": "Increased Cap Amount",
+      "type": "text",
+      "help": "the higher limit for the increased claims",
+      "question": "What higher liability limit applies to the increased claims?",
+      "terms": [
+        "Increased Cap Amount"
+      ]
+    },
+    {
+      "key": "unlimitedClaims",
+      "label": "Unlimited Claims",
+      "type": "text",
+      "help": "claims with no liability limit",
+      "question": "Should any kinds of claims have no liability limit?",
+      "terms": [
+        "Unlimited Claims"
+      ]
+    },
+    {
+      "key": "providerCoveredClaims",
+      "label": "Provider Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Provider indemnifies against",
+      "question": "Which claims against the other party should the Provider cover (indemnify)?",
+      "terms": [
+        "Provider Covered Claims",
+        "Provider Covered Claim"
+      ]
+    },
+    {
+      "key": "customerCoveredClaims",
+      "label": "Customer Covered Claims",
+      "type": "text",
+      "help": "third-party claims that Customer indemnifies against",
+      "question": "Which claims against the other party should the Customer cover (indemnify)?",
+      "terms": [
+        "Customer Covered Claims",
+        "Customer Covered Claim"
+      ]
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "text",
+      "help": "the state or country whose law applies, such as \"Delaware\"",
+      "question": "Which state's or country's law should govern the agreement?",
+      "terms": [
+        "Governing Law"
+      ]
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Chosen Courts",
+      "type": "text",
+      "help": "where disputes are heard, such as \"courts located in New Castle, DE\"",
+      "question": "Which courts should hear any disputes?",
+      "terms": [
+        "Chosen Courts"
+      ]
+    }
+  ]
+}

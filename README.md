@@ -1,6 +1,6 @@
 # Prelegal
 
-Prelegal is at an early stage. It currently has a prototype Mutual NDA creator, filled in by chatting with an AI: a Next.js frontend in [frontend/](frontend/), served by a FastAPI backend in [backend/](backend/), in one Docker container. The other document types, user accounts and document saving are not built yet.
+Prelegal is at an early stage. It currently drafts 11 kinds of Common Paper agreement by chatting with an AI: a Next.js frontend in [frontend/](frontend/), served by a FastAPI backend in [backend/](backend/), in one Docker container. User accounts and document saving are not built yet.
 
 **Status:** In progress. Expected to be completed in 2 days, by 2 January 2027.
 
