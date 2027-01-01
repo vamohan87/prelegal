@@ -8,7 +8,7 @@ This is a SaaS product to allow users to draft legal agreements based on templat
 
 @catalog.json
 
-The goal is to support all 11 document types via AI chat, with user authentication and document persistence. All 11 document types can be drafted by AI chat; authentication and persistence are not built yet.
+The goal is to support all 11 document types via AI chat, with user authentication and document persistence. The chat drafts all 11; authentication and persistence are not built yet.
 
 ## Development process
 
@@ -25,7 +25,9 @@ The GitHub connector's token can open PRs but not merge them. When asked to merg
 
 When writing code to make calls to LLMs, use your Cerebras skill (`.claude/skills/cerebras/SKILL.md`) to use LiteLLM via OpenRouter to the `openrouter/openai/gpt-oss-120b` model with Cerebras as the inference provider. You should use Structured Outputs so that you can interpret the results and populate fields in the legal document.
 
-There is an `OPENROUTER_API_KEY` in the `.env` file in the project root.
+There is an `OPENROUTER_API_KEY` in the `.env` file in the project root. As of 1 January 2027 it is a free-tier key with a $1 limit, so keep `max_tokens` set in `app/llm.py`: without it OpenRouter refuses requests with 402.
+
+Mocked tests do not show how the model behaves. After changing a prompt or schema, also try a few real conversations against a running server.
 
 ## Technical design
 
@@ -84,7 +86,7 @@ From `backend/` (uv, Python 3.13):
 
 ```bash
 uv run pytest                   # unit and API tests
-uv run pytest -m integration    # container tests; need Docker and port 8000
+uv run pytest -m integration    # container tests; need Docker and port 8000, and remove a running Prelegal container
 uv run --env-file ../.env uvicorn app.main:create_app --factory --reload
 ```
 
