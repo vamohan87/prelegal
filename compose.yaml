@@ -1,0 +1,9 @@
+name: prelegal
+
+services:
+  app:
+    build: .
+    image: prelegal
+    ports:
+      # Local only: there is no authentication yet.
+      - "127.0.0.1:8000:8000"

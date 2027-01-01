@@ -60,16 +60,26 @@ scripts/stop-windows.ps1
 
 ## State of the code
 
-Prelegal is at an early stage. The only app is a prototype Mutual NDA creator in `frontend/` (Next.js, React, TypeScript): fill in a form, check the preview, and save as PDF through the browser's print window. There is no backend, and nothing the user types is sent or saved.
+Prelegal is at an early stage. The only feature is a prototype Mutual NDA creator (Next.js, React, TypeScript): fill in a form, check the preview, and save as PDF through the browser's print window. A FastAPI backend serves it from one Docker container. It has a health check and a SQLite `users` table, but no authentication, AI chat or document saving, and nothing the user types is sent or saved.
 
 ## Commands
 
-All run from `frontend/` (Node.js 24.15 or later; there is no root `package.json` and no CI):
+From the project root, `scripts/start-<mac|linux>.sh` (or `start-windows.ps1`) builds and starts the container on http://localhost:8000, and the matching `stop-` script removes it. There is no CI.
+
+From `backend/` (uv, Python 3.13):
+
+```bash
+uv run pytest                   # unit and API tests
+uv run pytest -m integration    # container tests; need Docker and port 8000
+uv run uvicorn app.main:create_app --factory --reload
+```
+
+From `frontend/` (Node.js 24.15 or later; there is no root `package.json`):
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run build      # static export to out/
 npm run lint
 npm test           # Vitest, single run
 npx tsc --noEmit   # type check
@@ -84,6 +94,10 @@ Read `frontend/AGENTS.md` before writing Next.js code: this version differs from
 
 ## Architecture
 
+- One container: the `Dockerfile` builds the frontend to static files (`output: "export"`, so no Next.js server features at request time), and FastAPI serves them alongside `/api`.
+- `backend/app/main.py` is an app factory. Add API routes as modules in `app/api/`. The static files are mounted at `/` after the routers.
+- `backend/app/db.py` deletes and recreates the SQLite database from `app/schema.sql` on every start. Settings are in `app/config.py`.
+- `compose.yaml` publishes the port on localhost only, because there is no authentication. It does not pass `.env` into the container yet.
 - `frontend/src/app/page.tsx` is a server component that reads `../templates/Mutual-NDA.md` at build time, converts it to HTML with `marked`, and passes it to the client component `NdaCreator`. The build therefore needs the whole repo, not just `frontend/`. The HTML is injected with `dangerouslySetInnerHTML`, which is safe only because it comes from a file in this repo. Never route user input through it.
 - `NdaCreator` owns the state. It stores only the user's edits and merges them over `defaultValues` on each render. The effective date defaults to today via `useSyncExternalStore`, so the prerendered page has no date and there is no hydration mismatch.
 - `NdaForm` (inputs) and `NdaDocument` (preview, which is also what gets printed) are driven by the same `NdaValues`. Pure logic (formatting, the blank-field list, the PDF file name) is in `src/lib/nda.ts`.

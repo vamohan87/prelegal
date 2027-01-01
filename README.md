@@ -1,6 +1,6 @@
 # Prelegal
 
-Prelegal is at an early stage. It currently has a prototype Mutual NDA creator, in [frontend/](frontend/).
+Prelegal is at an early stage. It currently has a prototype Mutual NDA creator: a Next.js frontend in [frontend/](frontend/), served by a FastAPI backend in [backend/](backend/), in one Docker container. There are no user accounts yet.
 
 **Status:** In progress. Expected to be completed in 2 days, by 2 January 2027.
 
@@ -13,7 +13,23 @@ git clone https://github.com/vamohan87/prelegal.git
 cd prelegal
 ```
 
-To run the app, see [frontend/README.md](frontend/README.md).
+With [Docker](https://docs.docker.com/get-docker/) running, start the app and open http://localhost:8000:
+
+```bash
+scripts/start-mac.sh      # or scripts/start-linux.sh
+scripts/stop-mac.sh       # or scripts/stop-linux.sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start-windows.ps1
+powershell -ExecutionPolicy Bypass -File scripts/stop-windows.ps1
+```
+
+The database is temporary: it is recreated every time the container starts.
+
+To work on the code, see [frontend/README.md](frontend/README.md) and [backend/README.md](backend/README.md).
 
 ## License
 
