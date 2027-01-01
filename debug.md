@@ -1,6 +1,6 @@
 # Debug log
 
-Issues and errors found while building the Mutual NDA creator, and how each was resolved.
+Issues and errors found while building Prelegal, and how each was resolved.
 
 ## PL-3: Mutual NDA creator (31 December 2026, [PR #4](https://github.com/vamohan87/prelegal/pull/4))
 
@@ -28,6 +28,22 @@ These are known gaps rather than observed errors.
 - No accessibility audit, security review, coverage measurement or legal review has been done.
 - The cover page wording exists in both `NdaDocument.tsx` and `templates/Mutual-NDA-coverpage.md`. Change both together.
 - The build reads `../templates`, so it needs the whole repo, not just `frontend/`.
+
+## PL-4: V1 foundation (1 January 2027)
+
+### Resolved
+
+| # | Issue | Found by | Cause | Resolution | Regression test |
+|---|---|---|---|---|---|
+| 1 | Static export would not work with the prototype's Next.js config | Reading the Next.js docs | `cacheComponents` and `partialPrefetching` are not supported with `output: "export"` | Removed both | `test_container.py` |
+| 2 | Deprecation warning from the FastAPI test client | `uv run pytest` | Starlette now expects `httpx2` instead of `httpx` | Switched the dev dependency | None |
+| 3 | First container test run was still building after 11 minutes | Watching the run | Probably a slow first download of the base images; not confirmed | Stopped it and rebuilt, which succeeded | None |
+
+### Open limitations
+
+- The Windows `.ps1` scripts have not been run; PowerShell was not available.
+- The Linux scripts have only been run on macOS, through the shared `start.sh` and `stop.sh`.
+- `npm run dev` has no way to reach the API. Nothing calls it yet.
 
 ## Adding an entry
 

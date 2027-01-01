@@ -2,14 +2,14 @@
 
 A Next.js app that creates a Mutual NDA: fill in the form, check the preview, and
 download the result as a PDF (via the browser's "Save as PDF"). Nothing is sent
-to a server or saved.
+to the server or saved.
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
 npm test
 npm run lint
-npm run build && npm start
+npm run build   # static files in out/, served by the backend
 ```
 
 Requires Node.js 24.15 or later.
