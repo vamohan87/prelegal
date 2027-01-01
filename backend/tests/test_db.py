@@ -7,14 +7,14 @@ from app.db import connect, reset_database
 INSERT = "INSERT INTO users (email, password_hash) VALUES (?, 'hash')"
 
 
-def test_reset_creates_only_the_users_table(tmp_path):
+def test_reset_creates_the_tables(tmp_path):
     database = tmp_path / "nested/test.db"
     reset_database(database)
     with connect(database) as connection:
         tables = connection.execute(
-            "SELECT name FROM sqlite_master WHERE type = 'table'"
+            "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name"
         ).fetchall()
-    assert tables == [("users",)]
+    assert tables == [("drafts",), ("sessions",), ("users",)]
 
 
 def test_reset_removes_existing_rows(tmp_path):

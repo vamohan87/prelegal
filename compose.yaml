@@ -5,7 +5,7 @@ services:
     build: .
     image: prelegal
     ports:
-      # Local only: there is no authentication yet.
+      # Local only: anyone can sign up, plain HTTP, and each chat request costs money.
       - "127.0.0.1:8000:8000"
     environment:
       # Only this variable is passed in, from the shell or the root .env file.

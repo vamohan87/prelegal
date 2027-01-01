@@ -60,6 +60,12 @@ export default function DocumentPreview({ document, values, today }: Props) {
 
   return (
     <article className="document">
+      <p className="disclaimer">
+        <strong>Draft only.</strong> This document was prepared with AI and is
+        not legal advice. Have it reviewed by a qualified lawyer before you sign
+        or rely on it.
+      </p>
+
       <h1>{title}</h1>
 
       <h2>Using this {title}</h2>

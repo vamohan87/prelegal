@@ -1,6 +1,6 @@
-import DocumentCreator from "@/components/DocumentCreator";
+import App from "@/components/App";
 import { loadDocuments } from "@/lib/templates";
 
 export default function Page() {
-  return <DocumentCreator documents={loadDocuments()} />;
+  return <App documents={loadDocuments()} />;
 }

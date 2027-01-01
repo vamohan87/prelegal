@@ -19,6 +19,12 @@ returns a reply, the document chosen and the values to change. It needs
 `../documents`; the model's instructions and the checks on its answers are in
 `app/drafting.py`.
 
+The chat needs a signed-in user (401 otherwise) and saves each answered turn,
+returning the saved document's `draftId`. Accounts are under `/api/auth`
+(`signup`, `signin`, `signout`, `me`), with the session in an HttpOnly cookie.
+`/api/drafts` lists the user's saved documents, and `/api/drafts/{id}` reads or
+deletes one. `/api/health` needs no account.
+
 The SQLite database is deleted and recreated from `app/schema.sql` on every start.
 `DATABASE_PATH` and `STATIC_DIR` override the default locations.
 

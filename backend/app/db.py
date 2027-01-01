@@ -5,6 +5,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from fastapi import Request
+
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 
 
@@ -13,10 +15,16 @@ def connect(database_path: Path) -> Iterator[sqlite3.Connection]:
     """Open a connection, commit on success, and always close it."""
     connection = sqlite3.connect(database_path)
     try:
+        connection.execute("PRAGMA foreign_keys = ON")
         with connection:
             yield connection
     finally:
         connection.close()
+
+
+def database_path(request: Request) -> Path:
+    """The app's database. Use as a dependency."""
+    return request.app.state.settings.database_path
 
 
 def reset_database(database_path: Path) -> None:

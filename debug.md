@@ -90,6 +90,24 @@ These are known gaps rather than observed errors.
 - The field labels and questions in `documents/` and the generated cover pages have had no legal review.
 - Of the 11 documents, only the NDA and DPA previews have been checked by eye in a browser.
 
+## PL-7: Accounts, saved documents and polish (1 January 2027)
+
+### Resolved
+
+| # | Issue | Found by | Cause | Resolution | Regression test |
+|---|---|---|---|---|---|
+| 1 | The restart container test found two users where it expected one | `uv run pytest -m integration` | A new test step creates an account before it | The test no longer assumes it is the only user | `test_container.py` |
+| 2 | Top bar buttons wrapped onto two lines on a phone-width screen | Headless Chrome screenshot | The navigation shared one row with the email | The navigation has its own row on narrow screens | None |
+| 3 | A reply arriving after "New document" made "Open" show the wrong document | Code review | The replaced editor still reported its draft as the open one | Replies from a replaced editor are ignored | `App.test.tsx` |
+| 4 | A reopened draft showed its old date, but the model was told today's date as the default | Code review | Only the preview used the saved date | The prompt's `$today` defaults use the date on show | `test_accounts.py` |
+
+### Open limitations
+
+- Accounts and saved documents are lost when the server restarts.
+- No password reset, email verification or rate limit. The session cookie is not "Secure", as the app is served over plain HTTP.
+- Two tabs editing one saved document overwrite each other's values. So does reopening a document before its pending reply has been saved.
+- The page footer in the PDF needs a browser that supports `@page` margin boxes; the notice at the top of the document prints everywhere.
+
 ## Adding an entry
 
 Add a row with what went wrong, how it was found, the cause, the fix and the test that would catch it again. Use "None" if there is no test.

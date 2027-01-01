@@ -138,6 +138,7 @@ def system_prompt(
     skipped: set[str],
     today: date,
     just_chosen: bool = False,
+    shown_date: date | None = None,
 ) -> str:
     catalog = "\n".join(
         f"- {item.id}: {item.title}. {item.description}" for item in documents.values()
@@ -148,7 +149,7 @@ def system_prompt(
     else:
         fields = {field.key: field for field in document.fields}
         lines = "\n".join(
-            _field_line(key, label, values, skipped, fields.get(key), today)
+            _field_line(key, label, values, skipped, fields.get(key), shown_date or today)
             for key, label in document.labels().items()
         )
         first, second = document.roles

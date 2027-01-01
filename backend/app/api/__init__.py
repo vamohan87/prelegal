@@ -2,8 +2,10 @@
 
 from fastapi import APIRouter
 
-from app.api import chat, health
+from app.api import auth, chat, drafts, health
 
 router = APIRouter(prefix="/api")
+router.include_router(auth.router)
 router.include_router(chat.router)
+router.include_router(drafts.router)
 router.include_router(health.router)
