@@ -1,3 +1,5 @@
+import type { Change, Values } from "./documents";
+
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 // Within the server's limits. The current values are sent with every request, so
@@ -7,12 +9,26 @@ const MAX_MESSAGE_LENGTH = 8000;
 
 const FAILED = "The message could not be sent. Please try again.";
 
-/** Sends the conversation and the document's current values to the AI. */
-export async function postChat<Updates>(
+/** Where the draft stands. The server keeps nothing, so all of it is sent. */
+export type DraftState = {
+  document: string | null;
+  values: Values;
+  skipped: string[];
+};
+
+export type ChatResult = {
+  reply: string;
+  document: string | null;
+  updates: Change[];
+  skipped: string[];
+};
+
+/** Sends the conversation and the draft to the AI. */
+export async function postChat(
   messages: ChatMessage[],
-  fields: object,
+  draft: DraftState,
   today: string,
-): Promise<{ reply: string; updates: Updates }> {
+): Promise<ChatResult> {
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -21,7 +37,7 @@ export async function postChat<Updates>(
         role,
         content: content.slice(0, MAX_MESSAGE_LENGTH),
       })),
-      fields,
+      ...draft,
       today,
     }),
   }).catch(() => {

@@ -14,6 +14,9 @@ from pydantic import BaseModel  # noqa: E402
 MODEL = "openrouter/openai/gpt-oss-120b"
 EXTRA_BODY = {"provider": {"order": ["cerebras"]}}
 TIMEOUT_SECONDS = 25
+# Bounds the cost of an answer. Without it OpenRouter reserves credit for the
+# model's longest possible one, and refuses requests on a small balance.
+MAX_TOKENS = 4000
 
 Model = TypeVar("Model", bound=BaseModel)
 
@@ -32,6 +35,7 @@ def complete_structured(
             messages=messages,
             response_format=response_model,
             reasoning_effort="low",
+            max_tokens=MAX_TOKENS,
             extra_body=EXTRA_BODY,
             api_key=api_key,
             timeout=TIMEOUT_SECONDS,

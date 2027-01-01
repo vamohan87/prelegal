@@ -5,8 +5,9 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
-# The build reads ../templates.
+# The build reads these.
 COPY templates/ ../templates/
+COPY documents/ ../documents/
 RUN npm run build
 
 # Run the backend, which also serves those files.
@@ -17,6 +18,8 @@ WORKDIR /app/backend
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY backend/app ./app
+COPY catalog.json /app/
+COPY documents/ /app/documents/
 COPY --from=frontend /app/frontend/out /app/frontend/out
 
 ENV PATH="/app/backend/.venv/bin:$PATH" \

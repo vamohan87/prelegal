@@ -1,0 +1,139 @@
+{
+  "id": "dpa",
+  "title": "Data Processing Agreement",
+  "template": "DPA.md",
+  "roles": [
+    "Provider",
+    "Customer"
+  ],
+  "attributionUrl": "https://github.com/CommonPaper/DPA",
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement",
+      "type": "text",
+      "help": "the existing agreement these terms are added to, by title and date",
+      "question": "Which existing agreement do these terms sit under (its title and date)?",
+      "terms": [
+        "Agreement"
+      ]
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "type": "text",
+      "help": "short description of the service",
+      "question": "What service involves processing personal data?"
+    },
+    {
+      "key": "categoriesOfPersonalData",
+      "label": "Categories of Personal Data",
+      "type": "text",
+      "help": "such as names and email addresses",
+      "question": "What kinds of personal data will be processed?",
+      "terms": [
+        "Categories of Personal Data"
+      ]
+    },
+    {
+      "key": "categoriesOfDataSubjects",
+      "label": "Categories of Data Subjects",
+      "type": "text",
+      "help": "such as customers or employees",
+      "question": "Whose personal data will be processed?",
+      "terms": [
+        "Categories of Data Subjects"
+      ]
+    },
+    {
+      "key": "specialCategoryData",
+      "label": "Special Category Data",
+      "type": "text",
+      "help": "sensitive data processed, or \"None\"",
+      "question": "Is any special category data (such as health data) involved?",
+      "terms": [
+        "Special Category Data"
+      ]
+    },
+    {
+      "key": "specialCategorySafeguards",
+      "label": "Special Category Data Restrictions or Safeguards",
+      "type": "text",
+      "help": "restrictions or safeguards",
+      "question": "What extra safeguards apply to special category data?",
+      "terms": [
+        "Special Category Data Restrictions or Safeguards"
+      ]
+    },
+    {
+      "key": "frequencyOfTransfer",
+      "label": "Frequency of Transfer",
+      "type": "text",
+      "help": "such as \"continuous\"",
+      "question": "How often will data be transferred?",
+      "terms": [
+        "Frequency of Transfer"
+      ]
+    },
+    {
+      "key": "natureAndPurpose",
+      "label": "Nature and Purpose of Processing",
+      "type": "text",
+      "help": "what is done with the data and why",
+      "question": "What is the nature and purpose of the processing?",
+      "terms": [
+        "Nature and Purpose of Processing"
+      ]
+    },
+    {
+      "key": "durationOfProcessing",
+      "label": "Duration of Processing",
+      "type": "text",
+      "help": "duration of processing",
+      "question": "How long will the data be processed?",
+      "terms": [
+        "Duration of Processing"
+      ]
+    },
+    {
+      "key": "approvedSubprocessors",
+      "label": "Approved Subprocessors",
+      "type": "text",
+      "help": "list of approved subprocessors",
+      "question": "Which subprocessors are approved (name, country and task)?",
+      "terms": [
+        "Approved Subprocessors"
+      ]
+    },
+    {
+      "key": "governingMemberState",
+      "label": "Governing Member State",
+      "type": "text",
+      "help": "an EU member state",
+      "question": "Which EU member state's law should govern the transfer clauses?",
+      "terms": [
+        "Governing Member State"
+      ]
+    },
+    {
+      "key": "securityPolicy",
+      "label": "Security Policy",
+      "type": "text",
+      "help": "the security policy that applies",
+      "question": "Which security policy should the provider follow?",
+      "terms": [
+        "Security Policy"
+      ]
+    },
+    {
+      "key": "securityContact",
+      "label": "Provider Security Contact",
+      "type": "text",
+      "help": "name or email of the security contact",
+      "question": "Who is the provider's security contact?",
+      "terms": [
+        "Provider Security Contact"
+      ]
+    }
+  ]
+}

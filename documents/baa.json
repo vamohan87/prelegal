@@ -1,0 +1,60 @@
+{
+  "id": "baa",
+  "title": "Business Associate Agreement",
+  "template": "BAA.md",
+  "roles": [
+    "Provider",
+    "Company"
+  ],
+  "version": "1.0",
+  "sourceUrl": "https://commonpaper.com/standards/business-associate-agreement/1.0/",
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement",
+      "type": "text",
+      "help": "the existing agreement these terms are added to, by title and date",
+      "question": "Which existing agreement do these terms sit under (its title and date)?",
+      "terms": [
+        "Agreement"
+      ]
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "type": "text",
+      "help": "short description of the services",
+      "question": "What services involve protected health information?"
+    },
+    {
+      "key": "baaEffectiveDate",
+      "label": "BAA Effective Date",
+      "type": "date",
+      "help": "when the BAA starts, as YYYY-MM-DD",
+      "question": "What date should the BAA take effect?",
+      "terms": [
+        "BAA Effective Date"
+      ]
+    },
+    {
+      "key": "breachNotificationPeriod",
+      "label": "Breach Notification Period",
+      "type": "text",
+      "help": "such as \"5 business days\"",
+      "question": "How quickly must the provider report a breach of protected health information?",
+      "terms": [
+        "Breach Notification Period"
+      ]
+    },
+    {
+      "key": "limitations",
+      "label": "Limitations",
+      "type": "text",
+      "help": "limits on the provider's use of protected health information",
+      "question": "Are there limits on where or how the data may be handled (for example offshoring or de-identification)?",
+      "terms": [
+        "Limitations"
+      ]
+    }
+  ]
+}

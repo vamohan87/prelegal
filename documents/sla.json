@@ -1,0 +1,92 @@
+{
+  "id": "sla",
+  "title": "Service Level Agreement",
+  "template": "sla.md",
+  "roles": [
+    "Provider",
+    "Customer"
+  ],
+  "version": "2.0",
+  "sourceUrl": "https://commonpaper.com/standards/service-level-agreement/2.0/",
+  "orderForm": true,
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement",
+      "type": "text",
+      "help": "the existing agreement these terms are added to, by title and date",
+      "question": "Which existing agreement do these terms sit under (its title and date)?"
+    },
+    {
+      "key": "subscriptionPeriod",
+      "label": "Subscription Period",
+      "type": "text",
+      "help": "length of each subscription, such as \"12 months\"",
+      "question": "How long should each subscription period last?",
+      "terms": [
+        "Subscription Period",
+        "Subscription Periods"
+      ]
+    },
+    {
+      "key": "targetUptime",
+      "label": "Target Uptime",
+      "type": "text",
+      "help": "such as \"99.9%\"",
+      "question": "What uptime should the service meet?",
+      "terms": [
+        "Target Uptime"
+      ]
+    },
+    {
+      "key": "uptimeCredit",
+      "label": "Uptime Credit",
+      "type": "text",
+      "help": "service credit",
+      "question": "What credit applies if the uptime target is missed?",
+      "terms": [
+        "Uptime Credit"
+      ]
+    },
+    {
+      "key": "scheduledDowntime",
+      "label": "Scheduled Downtime",
+      "type": "text",
+      "help": "maintenance windows",
+      "question": "What scheduled downtime is allowed?",
+      "terms": [
+        "Scheduled Downtime"
+      ]
+    },
+    {
+      "key": "targetResponseTime",
+      "label": "Target Response Time",
+      "type": "text",
+      "help": "such as \"one business day\"",
+      "question": "How quickly should support requests be answered?",
+      "terms": [
+        "Target Response Time"
+      ]
+    },
+    {
+      "key": "supportChannel",
+      "label": "Support Channel",
+      "type": "text",
+      "help": "such as a support email address",
+      "question": "How should support requests be sent?",
+      "terms": [
+        "Support Channel"
+      ]
+    },
+    {
+      "key": "responseTimeCredit",
+      "label": "Response Time Credit",
+      "type": "text",
+      "help": "service credit",
+      "question": "What credit applies if the response time is missed?",
+      "terms": [
+        "Response Time Credit"
+      ]
+    }
+  ]
+}

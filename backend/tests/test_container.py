@@ -62,8 +62,9 @@ def test_health():
 
 def test_serves_the_built_frontend():
     page = get("/")
+    assert "Legal Document Creator" in page
     assert "Mutual Non-Disclosure Agreement" in page
-    assert "Standard Terms" in page
+    assert "Software License Agreement" in page
     assets = re.findall(r'(?:src|href)="(/_next/[^"]+)"', page)
     assert assets
     for asset in assets:
@@ -74,7 +75,7 @@ def test_serves_the_built_frontend():
 def test_chat_without_a_key_is_unavailable():
     body = {
         "messages": [{"role": "user", "content": "Hello"}],
-        "fields": {},
+        "values": {},
         "today": "2027-01-01",
     }
     request = urllib.request.Request(
