@@ -1,0 +1,34 @@
+# Debug log
+
+Issues and errors found while building the Mutual NDA creator, and how each was resolved.
+
+## PL-3: Mutual NDA creator (31 December 2026, [PR #4](https://github.com/vamohan87/prelegal/pull/4))
+
+### Resolved
+
+| # | Issue | Found by | Cause | Resolution | Regression test |
+|---|---|---|---|---|---|
+| 1 | Cover page cited Standard Terms 1.0, but the terms file is 1.1 | Reading the templates | Mismatch between the two template files | Updated the version and link in `templates/Mutual-NDA-coverpage.md` to 1.1 | None |
+| 2 | Pull request could not be created from the command line (`command not found: gh`) | Running the command | GitHub CLI is not installed | Pushed with `git` and opened the PR through the GitHub MCP connector | Not applicable |
+| 3 | Lint error `react-hooks/immutability` in `NdaCreator.tsx` | `npm run lint` | `document.title` was changed inside the component | Moved the code into a `printAs` function outside the component | `npm run lint` |
+| 4 | Browser console showed a 404 error | Headless Chrome run | The default favicon was removed without a replacement | Added `frontend/src/app/icon.svg` | None |
+| 5 | The unticked term option printed as `[number of years]`, looking like a missed field | Code review | The unticked option was given an empty value | Both options now show the entered number of years | `NdaCreator.test.tsx` |
+| 6 | A year typed as two digits (such as 27) printed as 1927 | Code review | JavaScript reads years 0 to 99 as 1900 to 1999 | Years below 1000 are treated as blank and listed in the warning | `nda.test.ts` |
+| 7 | Hint text was too faint to meet accessibility contrast (WCAG AA) | Code review | Grey `#6b7280` on a light grey background | Darkened to `#4b5563` | None |
+
+### Open limitations
+
+These are known gaps rather than observed errors.
+
+- The real print window has not been tested. The test replaces it, and the checked PDF came from Chrome automation.
+- The PDF was inspected before fixes 4 to 7 and not reopened afterwards.
+- Safari, Firefox and real mobile devices have not been tested.
+- Very long text and non-Latin names have not been tried in the PDF layout.
+- The browser test script is not in the repo, and there is no CI.
+- No accessibility audit, security review, coverage measurement or legal review has been done.
+- The cover page wording exists in both `NdaDocument.tsx` and `templates/Mutual-NDA-coverpage.md`. Change both together.
+- The build reads `../templates`, so it needs the whole repo, not just `frontend/`.
+
+## Adding an entry
+
+Add a row with what went wrong, how it was found, the cause, the fix and the test that would catch it again. Use "None" if there is no test.
