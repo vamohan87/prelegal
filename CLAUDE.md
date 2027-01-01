@@ -8,7 +8,7 @@ This is a SaaS product to allow users to draft legal agreements based on templat
 
 @catalog.json
 
-The goal is to support all 11 document types via AI chat, with user authentication and document persistence. So far only the Mutual NDA form is built.
+The goal is to support all 11 document types via AI chat, with user authentication and document persistence. So far only the Mutual NDA is supported, filled in by AI chat.
 
 ## Development process
 
@@ -67,8 +67,9 @@ Prelegal is at an early stage. As of 1 January 2027:
 | PL-2 | Common Paper templates in `templates/` and `catalog.json` |
 | PL-3 | Mutual NDA creator: form, live preview and save as PDF through the browser's print window |
 | PL-4 | V1 foundation: static frontend served by FastAPI in one Docker container, a health check (`/api/health`), a temporary SQLite `users` table and start/stop scripts |
+| PL-5 | AI chat that fills in the Mutual NDA (`/api/chat`), replacing the form. Color scheme applied to the side panel only |
 
-Not yet built: AI chat, the other document types, sign up and sign in, document saving and the color scheme above. Nothing the user types is sent or saved.
+Not yet built: the other document types, sign up and sign in, and document saving. What the user types is sent to the backend and on to OpenRouter and Cerebras; nothing is saved.
 
 ## Commands
 
@@ -79,14 +80,14 @@ From `backend/` (uv, Python 3.13):
 ```bash
 uv run pytest                   # unit and API tests
 uv run pytest -m integration    # container tests; need Docker and port 8000
-uv run uvicorn app.main:create_app --factory --reload
+uv run --env-file ../.env uvicorn app.main:create_app --factory --reload
 ```
 
 From `frontend/` (Node.js 24.15 or later; there is no root `package.json`):
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000; chat needs the backend on :8000
 npm run build      # static export to out/
 npm run lint
 npm test           # Vitest, single run
@@ -105,10 +106,13 @@ Read `frontend/AGENTS.md` before writing Next.js code: this version differs from
 - One container: the `Dockerfile` builds the frontend to static files (`output: "export"`, so no Next.js server features at request time), and FastAPI serves them alongside `/api`.
 - `backend/app/main.py` is an app factory. Add API routes as modules in `app/api/`. The static files are mounted at `/` after the routers.
 - `backend/app/db.py` deletes and recreates the SQLite database from `app/schema.sql` on every start. Settings are in `app/config.py`.
-- `compose.yaml` publishes the port on localhost only, because there is no authentication. It does not pass `.env` into the container yet.
+- `compose.yaml` publishes the port on localhost only, because there is no authentication and each chat request costs money. Of `.env`, it passes only `OPENROUTER_API_KEY` into the container.
+- `backend/app/llm.py` is the only code that calls LiteLLM. `app/nda.py` holds the Mutual NDA's Structured Outputs models, prompt and value checks; its field names mirror `NdaValues`. `app/api/chat.py` is stateless: the client sends the history, current values and its local date.
+- Unit tests replace the model call. The container tests run without a key, so no test calls the model.
 - `frontend/src/app/page.tsx` is a server component that reads `../templates/Mutual-NDA.md` at build time, converts it to HTML with `marked`, and passes it to the client component `NdaCreator`. The build therefore needs the whole repo, not just `frontend/`. The HTML is injected with `dangerouslySetInnerHTML`, which is safe only because it comes from a file in this repo. Never route user input through it.
 - `NdaCreator` owns the state. It stores only the user's edits and merges them over `defaultValues` on each render. The effective date defaults to today via `useSyncExternalStore`, so the prerendered page has no date and there is no hydration mismatch.
-- `NdaForm` (inputs) and `NdaDocument` (preview, which is also what gets printed) are driven by the same `NdaValues`. Pure logic (formatting, the blank-field list, the PDF file name) is in `src/lib/nda.ts`.
+- `ChatPanel` is document-agnostic; `NdaCreator` gives it a `send` function, which calls `/api/chat` (`src/lib/chat.ts`) and merges the returned changes into the edits with `applyUpdates`. `NdaDocument` is the preview, which is also what gets printed. Pure logic (merging, formatting, the blank-field list, the PDF file name) is in `src/lib/nda.ts`.
+- `npm run dev` proxies `/api` to port 8000. `next.config.ts` keeps this apart from the static export, which does not allow rewrites.
 - The PDF is `window.print()`, so its layout is controlled by the CSS in `app/globals.css`. `document.title` is changed temporarily to set the suggested file name.
 
 ## Templates

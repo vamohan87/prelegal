@@ -1,12 +1,12 @@
 # Prelegal frontend
 
-A Next.js app that creates a Mutual NDA: fill in the form, check the preview, and
-download the result as a PDF (via the browser's "Save as PDF"). Nothing is sent
-to the server or saved.
+A Next.js app that creates a Mutual NDA: chat with the AI, check the preview, and
+download the result as a PDF (via the browser's "Save as PDF"). Messages and
+field values are sent to the server and on to the AI service. Nothing is saved.
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3000; the chat needs the backend on port 8000
 npm test
 npm run lint
 npm run build   # static files in out/, served by the backend

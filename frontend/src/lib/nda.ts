@@ -94,3 +94,62 @@ export function documentFileName({ parties }: NdaValues): string {
   const companies = parties.map((p) => p.company.trim()).filter(Boolean);
   return ["Mutual NDA", ...companies].join(" - ");
 }
+
+type Nullable<T> = { [K in keyof T]?: T[K] | null };
+
+type ClearableField =
+  | "purpose"
+  | "effectiveDate"
+  | "governingLaw"
+  | "jurisdiction"
+  | "modifications"
+  | `party1.${keyof Party}`
+  | `party2.${keyof Party}`;
+
+/**
+ * Changes returned by the AI chat. A missing or null field is left as it is;
+ * the fields named in clear are emptied.
+ */
+export type NdaUpdates = Nullable<Omit<NdaValues, "parties">> & {
+  party1?: Nullable<Party> | null;
+  party2?: Nullable<Party> | null;
+  clear?: ClearableField[];
+};
+
+function withoutNulls<T extends object>(changes: Nullable<T>): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(changes).filter(([, value]) => value != null),
+  ) as Partial<T>;
+}
+
+/** Adds the AI's changes to the user's edits, one party field at a time. */
+export function applyUpdates(
+  edits: Partial<NdaValues>,
+  { party1, party2, clear = [], ...fields }: NdaUpdates,
+): Partial<NdaValues> {
+  // A new value for a field wins over clearing it.
+  const first: Partial<Party> = {};
+  const second: Partial<Party> = {};
+  const emptied: Record<string, string> = {};
+  for (const path of clear) {
+    const [field, partyField] = path.split(".");
+    if (!partyField) emptied[field] = "";
+    else (field === "party1" ? first : second)[partyField as keyof Party] = "";
+  }
+  Object.assign(first, withoutNulls<Party>(party1 ?? {}));
+  Object.assign(second, withoutNulls<Party>(party2 ?? {}));
+
+  const next: Partial<NdaValues> = {
+    ...edits,
+    ...emptied,
+    ...withoutNulls<Omit<NdaValues, "parties">>(fields),
+  };
+  if (Object.keys(first).length || Object.keys(second).length) {
+    const parties = edits.parties ?? defaultValues.parties;
+    next.parties = [
+      { ...parties[0], ...first },
+      { ...parties[1], ...second },
+    ];
+  }
+  return next;
+}

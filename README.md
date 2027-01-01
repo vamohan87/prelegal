@@ -1,6 +1,6 @@
 # Prelegal
 
-Prelegal is at an early stage. It currently has a prototype Mutual NDA creator: a Next.js frontend in [frontend/](frontend/), served by a FastAPI backend in [backend/](backend/), in one Docker container. AI chat, the other document types, user accounts and document saving are not built yet.
+Prelegal is at an early stage. It currently has a prototype Mutual NDA creator, filled in by chatting with an AI: a Next.js frontend in [frontend/](frontend/), served by a FastAPI backend in [backend/](backend/), in one Docker container. The other document types, user accounts and document saving are not built yet.
 
 **Status:** In progress. Expected to be completed in 2 days, by 2 January 2027.
 
@@ -12,6 +12,14 @@ Clone the repository:
 git clone https://github.com/vamohan87/prelegal.git
 cd prelegal
 ```
+
+The chat needs an [OpenRouter](https://openrouter.ai/) API key, in a `.env` file in the project root:
+
+```
+OPENROUTER_API_KEY=your-key
+```
+
+What you type in the chat is sent to OpenRouter and its model provider, Cerebras.
 
 With [Docker](https://docs.docker.com/get-docker/) running, start the app and open http://localhost:8000:
 

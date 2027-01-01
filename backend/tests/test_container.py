@@ -4,6 +4,8 @@ Run with `uv run pytest -m integration`. It needs Docker and port 8000, and it
 stops a Prelegal container that is already running.
 """
 
+import json
+import os
 import re
 import subprocess
 import sys
@@ -45,9 +47,13 @@ def in_container(code: str) -> str:
 
 @pytest.fixture(scope="module", autouse=True)
 def container():
-    run_script("start")
-    yield
-    run_script("stop")
+    # Started without a key, so that the tests never call the model. A variable
+    # set in the shell, even to nothing, overrides the root .env file.
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.setitem(os.environ, "OPENROUTER_API_KEY", "")
+        run_script("start")
+        yield
+        run_script("stop")
 
 
 def test_health():
@@ -63,6 +69,22 @@ def test_serves_the_built_frontend():
     for asset in assets:
         assert get(asset)
     assert "<svg" in get("/icon.svg")
+
+
+def test_chat_without_a_key_is_unavailable():
+    body = {
+        "messages": [{"role": "user", "content": "Hello"}],
+        "fields": {},
+        "today": "2027-01-01",
+    }
+    request = urllib.request.Request(
+        URL + "/api/chat",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with pytest.raises(urllib.error.HTTPError) as error:
+        urllib.request.urlopen(request, timeout=10)
+    assert error.value.code == 503
 
 
 def test_unknown_page_is_404():
