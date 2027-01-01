@@ -19,9 +19,11 @@ When instructed to build a feature:
 3. Thoroughly test the feature with unit tests and integration tests and fix any issues
 4. Submit a PR using your github tools
 
+The GitHub connector's token can open PRs but not merge them. When asked to merge, merge the branch locally with `--no-ff` and push `main`.
+
 ## AI design
 
-When writing code to make calls to LLMs, use your Cerebras skill to use LiteLLM via OpenRouter to the `openrouter/openai/gpt-oss-120b` model with Cerebras as the inference provider. You should use Structured Outputs so that you can interpret the results and populate fields in the legal document.
+When writing code to make calls to LLMs, use your Cerebras skill (`.claude/skills/cerebras/SKILL.md`) to use LiteLLM via OpenRouter to the `openrouter/openai/gpt-oss-120b` model with Cerebras as the inference provider. You should use Structured Outputs so that you can interpret the results and populate fields in the legal document.
 
 There is an `OPENROUTER_API_KEY` in the `.env` file in the project root.
 
@@ -70,6 +72,8 @@ Prelegal is at an early stage. As of 1 January 2027:
 | PL-5 | AI chat that fills in the Mutual NDA (`/api/chat`), replacing the form. Color scheme applied to the side panel only |
 
 Not yet built: the other document types, sign up and sign in, and document saving. What the user types is sent to the backend and on to OpenRouter and Cerebras; nothing is saved.
+
+Coming next: PL-6 (all supported document types, suggesting the closest one for an unsupported request), then PL-7 (sign up and sign in, saved documents, visual polish and a "draft, needs legal review" disclaimer).
 
 ## Commands
 
