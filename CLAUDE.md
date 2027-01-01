@@ -8,7 +8,7 @@ This is a SaaS product to allow users to draft legal agreements based on templat
 
 @catalog.json
 
-The goal is to support all 11 document types via AI chat, with user authentication and document persistence. The chat drafts all 11, for signed-in users, and saves their drafts.
+The goal is to support all 11 document types via AI chat, with user authentication and document persistence. All of this is built: signed-in users draft any of the 11 in the chat, and their drafts are saved until the server restarts.
 
 ## Development process
 
@@ -64,7 +64,7 @@ scripts/stop-windows.ps1
 
 ## State of the code
 
-Prelegal is at an early stage. As of 1 January 2027:
+Prelegal is at an early stage. As of 1 January 2027, PL-2 to PL-7 are merged into `main` and no other ticket is open in the PL project:
 
 | Ticket | Implemented |
 |---|---|
@@ -76,6 +76,8 @@ Prelegal is at an early stage. As of 1 January 2027:
 | PL-7 | Sign up and sign in, drafts saved after every reply (list, reopen, delete), restyle in the color scheme, and a "draft, needs legal review" disclaimer on screen and in the PDF |
 
 What the user types is sent to the backend and on to OpenRouter and Cerebras, and the conversation is saved in the temporary database.
+
+Not built: a database that survives restarts, HTTPS, rate limits, password reset, email verification, editing a field by hand, CI and legal review of the field questions and generated cover pages.
 
 ## Commands
 
@@ -115,16 +117,18 @@ Read `frontend/AGENTS.md` before writing Next.js code: this version differs from
 - `compose.yaml` publishes the port on localhost only, because anyone can sign up, it is plain HTTP and each chat request costs money. Of `.env`, it passes only `OPENROUTER_API_KEY` into the container.
 - `documents/<id>.json` defines each document: its roles, blanks (key, label, type, question) and, for the Mutual NDA, the cover page wording. The backend reads these at runtime and the frontend at build time, so a new document needs no new code. `terms` lists the highlighted words in the template that a field answers; a test fails if one is not covered. Values carry over between documents by key, so a key must mean the same everywhere.
 - `backend/app/llm.py` is the only code that calls LiteLLM. `app/drafting.py` builds the Structured Outputs schema and prompt for a document, checks the values and adds any missing follow-up question. For `app/api/chat.py` the client sends the history, the document id, values, skipped blanks, its local date and the draft id; the handler then saves the turn. Choosing or changing document costs a second model call, made with the new document's fields.
-- `app/auth.py` hashes passwords with scrypt and keeps sessions in the database (an HttpOnly cookie). Routes needing a user depend on `current_user`.
+- `app/auth.py` hashes passwords with scrypt and keeps sessions in the database (an HttpOnly cookie). Routes needing a user depend on `current_user`, and routes needing the database on `db.database_path`. Everything under `/api` needs a user except `/api/health`, which the Docker health check calls, and sign up, sign in and sign out.
 - `app/saved.py` holds the queries for saved drafts; all filter by user. A later turn appends the latest message and the reply, because the client sends only the last 40 messages. `shown_date` keeps the date a reopened draft shows for "today" without storing it as a value.
 - The model is unreliable about some instructions, so the server enforces them: a follow-up question while blanks remain, and skips only when the user's latest message has words such as "skip" or "leave blank".
 - Unit tests replace the model call. The container tests run without a key, so no test calls the model.
-- `frontend/src/app/page.tsx` is a server component that reads `../documents` and `../templates` at build time (`src/lib/templates.ts`) and passes them to the client component `App`, which handles sign in and switches between `DocumentCreator` and `SavedDrafts`. There is one route. The build therefore needs the whole repo, not just `frontend/`. The terms HTML is injected with `dangerouslySetInnerHTML`, which is safe only because it comes from files in this repo. Never route user input through it.
+- `frontend/src/app/page.tsx` is a server component that reads `../documents` and `../templates` at build time (`src/lib/templates.ts`) and passes them to the client component `App`, which handles sign in and switches between `DocumentCreator` and `SavedDrafts`. There is one route, so the prerendered page shows only a loading line until `/api/auth/me` answers. The build therefore needs the whole repo, not just `frontend/`. The terms HTML is injected with `dangerouslySetInnerHTML`, which is safe only because it comes from files in this repo. Never route user input through it.
+- `App` keeps the editor mounted while the saved list is shown, so a conversation is not lost. A replaced editor can still receive a reply, which `App` ignores by comparing workspace keys.
+- `src/lib/api.ts` makes every backend call. A 401 throws an `ApiError` that sends the user back to sign in.
 - `src/lib/terms.ts` turns the templates' `a.` and `i.` sub-items into lists before rendering, without changing the files.
 - `DocumentCreator` (remounted for each new or reopened draft) owns the draft: one flat map of values (`party1.company`, `governingLaw`, ...) holding only what the user has given. Defaults are applied on display. Today's date comes from `useSyncExternalStore`, so the prerendered page has no date and there is no hydration mismatch.
 - `ChatPanel` is document-agnostic and stays mounted when the document changes, which keeps the history. `DocumentPreview` is what gets printed. Pure logic is in `src/lib/documents.ts`.
 - `npm run dev` proxies `/api` to port 8000. `next.config.ts` keeps this apart from the static export, which does not allow rewrites.
-- The PDF is `window.print()`, so its layout is controlled by the CSS in `app/globals.css`. `document.title` is changed temporarily to set the suggested file name.
+- The PDF is `window.print()`, so its layout is controlled by the CSS in `app/globals.css`. Print CSS hides the app's controls by class, so hide any new one there too. `document.title` is changed temporarily to set the suggested file name.
 
 ## Templates
 
