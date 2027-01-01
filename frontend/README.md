@@ -2,7 +2,7 @@
 
 A Next.js app that drafts legal agreements: chat with the AI, check the preview, and
 download the result as a PDF (via the browser's "Save as PDF"). Messages and
-field values are sent to the server and on to the AI service. Nothing is saved.
+field values are sent to the server and on to the AI service. The server saves the conversation to the signed-in user's account until it restarts.
 
 ```bash
 npm install

@@ -1,3 +1,4 @@
+import { request } from "./api";
 import type { Change, Values } from "./documents";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -9,11 +10,15 @@ const MAX_MESSAGE_LENGTH = 8000;
 
 const FAILED = "The message could not be sent. Please try again.";
 
-/** Where the draft stands. The server keeps nothing, so all of it is sent. */
+/** Where the draft stands. All of it is sent, and the server saves the result. */
 export type DraftState = {
   document: string | null;
   values: Values;
   skipped: string[];
+  /** The saved copy, once the first reply has created it. */
+  draftId?: string;
+  /** The date on show in place of "today", if not today's. */
+  shownDate?: string;
 };
 
 export type ChatResult = {
@@ -21,6 +26,7 @@ export type ChatResult = {
   document: string | null;
   updates: Change[];
   skipped: string[];
+  draftId: string;
 };
 
 /** Sends the conversation and the draft to the AI. */
@@ -29,25 +35,16 @@ export async function postChat(
   draft: DraftState,
   today: string,
 ): Promise<ChatResult> {
-  const response = await fetch("/api/chat", {
+  const response = await request("/api/chat", FAILED, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+    body: {
       messages: messages.slice(-MAX_MESSAGES).map(({ role, content }) => ({
         role,
         content: content.slice(0, MAX_MESSAGE_LENGTH),
       })),
       ...draft,
       today,
-    }),
-  }).catch(() => {
-    throw new Error(FAILED);
+    },
   });
-
-  if (!response.ok) {
-    // The server's own errors carry a readable message; validation errors do not.
-    const body = await response.json().catch(() => null);
-    throw new Error(typeof body?.detail === "string" ? body.detail : FAILED);
-  }
   return response.json();
 }

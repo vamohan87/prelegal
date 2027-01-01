@@ -62,7 +62,8 @@ def test_health():
 
 def test_serves_the_built_frontend():
     page = get("/")
-    assert "Legal Document Creator" in page
+    # The page is built before it is known who is signed in.
+    assert "Loading Prelegal" in page
     assert "Mutual Non-Disclosure Agreement" in page
     assert "Software License Agreement" in page
     assets = re.findall(r'(?:src|href)="(/_next/[^"]+)"', page)
@@ -72,7 +73,7 @@ def test_serves_the_built_frontend():
     assert "<svg" in get("/icon.svg")
 
 
-def test_chat_without_a_key_is_unavailable():
+def test_chat_needs_an_account_and_a_key():
     body = {
         "messages": [{"role": "user", "content": "Hello"}],
         "values": {},
@@ -83,6 +84,19 @@ def test_chat_without_a_key_is_unavailable():
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"},
     )
+    with pytest.raises(urllib.error.HTTPError) as error:
+        urllib.request.urlopen(request, timeout=10)
+    assert error.value.code == 401
+
+    signup = urllib.request.Request(
+        URL + "/api/auth/signup",
+        data=json.dumps({"email": "c@example.com", "password": "password1"}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(signup, timeout=10) as response:
+        cookie = response.headers["Set-Cookie"].split(";")[0]
+
+    request.add_header("Cookie", cookie)
     with pytest.raises(urllib.error.HTTPError) as error:
         urllib.request.urlopen(request, timeout=10)
     assert error.value.code == 503
@@ -101,7 +115,7 @@ def test_restart_recreates_the_database():
         + "c.execute(\"INSERT INTO users (email, password_hash) VALUES ('a@b.c', 'x')\"); c.commit()"
     )
     count = database + "print(c.execute('SELECT COUNT(*) FROM users').fetchone()[0])"
-    assert in_container(count) == "1"
+    assert int(in_container(count)) >= 1
     compose("restart")
     compose("up", "-d", "--wait")
     assert in_container(count) == "0"

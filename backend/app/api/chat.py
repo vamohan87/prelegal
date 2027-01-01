@@ -1,14 +1,21 @@
-"""The AI chat that drafts a document. It keeps no state between requests."""
+"""The AI chat that drafts a document.
+
+Each request carries the whole state of the draft; every answered turn is then
+saved for the signed-in user.
+"""
 
 import json
 import logging
 from datetime import date
+from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
-from app import drafting
+from app import drafting, saved
+from app.auth import User, current_user
+from app.db import database_path
 from app.documents import Definition
 from app.llm import LLMError, complete_structured
 
@@ -37,6 +44,10 @@ class ChatRequest(BaseModel):
     skipped: list[str] = Field(default=[], max_length=MAX_SKIPPED)
     # The user's local date, which the server cannot know.
     today: date
+    # The saved draft this turn belongs to; none on a conversation's first turn.
+    draftId: str | None = Field(default=None, max_length=64)
+    # The date the preview shows for "today", if a reopened draft keeps an old one.
+    shownDate: date | None = None
 
     @field_validator("values")
     @classmethod
@@ -52,10 +63,16 @@ class ChatResponse(BaseModel):
     # "" empties a field.
     updates: list[drafting.Change]
     skipped: list[str]
+    draftId: str
 
 
 @router.post("/chat")
-def chat(body: ChatRequest, request: Request) -> ChatResponse:
+def chat(
+    body: ChatRequest,
+    request: Request,
+    user: User = Depends(current_user),
+    database: Path = Depends(database_path),
+) -> ChatResponse:
     # A plain def, so the blocking call to the model runs in a worker thread.
     api_key = request.app.state.settings.openrouter_api_key
     if not api_key:
@@ -63,6 +80,9 @@ def chat(body: ChatRequest, request: Request) -> ChatResponse:
     documents: dict[str, Definition] = request.app.state.documents
     if body.document is not None and body.document not in documents:
         raise HTTPException(422, "Unknown document.")
+    # Checked before the model is called, which costs money.
+    if body.draftId and not saved.exists(database, user.id, body.draftId):
+        raise HTTPException(404, saved.NOT_FOUND)
 
     history = [message.model_dump() for message in body.messages]
     skipped = set(body.skipped)
@@ -71,7 +91,7 @@ def chat(body: ChatRequest, request: Request) -> ChatResponse:
         keys = document.labels() if document else {}
         values = {key: value for key, value in body.values.items() if key in keys}
         prompt = drafting.system_prompt(
-            documents, document, values, skipped, body.today, just_chosen
+            documents, document, values, skipped, body.today, just_chosen, body.shownDate
         )
         messages = [{"role": "system", "content": prompt}, *history]
         model = drafting.turn_model(document, list(documents))
@@ -114,7 +134,20 @@ def chat(body: ChatRequest, request: Request) -> ChatResponse:
             note,
         )
 
+    draft_id = saved.save_turn(
+        database,
+        user.id,
+        body.draftId,
+        history=history,
+        reply=reply,
+        document=document.id if document else None,
+        values=values,
+        skipped=sorted(skipped),
+        shown_date=body.shownDate or body.today,
+    )
+
     return ChatResponse(
+        draftId=draft_id,
         reply=reply,
         document=document.id if document else None,
         updates=[drafting.Change(field=key, value=value) for key, value in changes.items()],

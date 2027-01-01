@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { signedOut, type SavedDraft } from "@/lib/api";
 import { postChat, type ChatMessage, type DraftState } from "@/lib/chat";
 import {
   applyChanges,
@@ -30,29 +31,51 @@ function printAs(name: string) {
   window.print();
 }
 
+type Props = {
+  documents: DraftDocument[];
+  /** A saved document being reopened. */
+  saved?: SavedDraft;
+  /** Told the id under which each turn was saved. */
+  onSaved?: (draftId: string) => void;
+  onSignedOut?: () => void;
+};
+
 export default function DocumentCreator({
   documents,
-}: {
-  documents: DraftDocument[];
-}) {
+  saved,
+  onSaved,
+  onSignedOut,
+}: Props) {
   const [draft, setDraft] = useState<DraftState>({
-    document: null,
-    values: {},
-    skipped: [],
+    document: saved?.document ?? null,
+    values: saved?.values ?? {},
+    skipped: saved?.skipped ?? [],
+    draftId: saved?.id,
+    shownDate: saved?.shownDate,
   });
   // Only the browser knows the user's date, so the prerendered page has none.
-  const today = useSyncExternalStore(subscribeNever, todayIso, () => "");
+  const now = useSyncExternalStore(subscribeNever, todayIso, () => "");
+  // A reopened document keeps the date it was last shown with.
+  const today = draft.shownDate ?? now;
   const chosen = documents.find((item) => item.id === draft.document);
   const missing = chosen ? missingLabels(chosen, draft.values, today) : [];
 
   async function send(messages: ChatMessage[]) {
-    const result = await postChat(messages, draft, todayIso());
-    setDraft((previous) => ({
-      document: result.document,
-      values: applyChanges(previous.values, result.updates),
-      skipped: result.skipped,
-    }));
-    return result.reply;
+    try {
+      const result = await postChat(messages, draft, todayIso());
+      setDraft((previous) => ({
+        ...previous,
+        document: result.document,
+        values: applyChanges(previous.values, result.updates),
+        skipped: result.skipped,
+        draftId: result.draftId,
+      }));
+      onSaved?.(result.draftId);
+      return result.reply;
+    } catch (failure) {
+      if (signedOut(failure)) onSignedOut?.();
+      throw failure;
+    }
   }
 
   return (
@@ -60,8 +83,16 @@ export default function DocumentCreator({
       <section className="panel">
         <h1>Legal Document Creator</h1>
         <p>Chat with the AI, check the preview, then download.</p>
-        <p className="hint">Your messages are sent to an AI service.</p>
-        <ChatPanel greeting={GREETING} send={send} />
+        <p className="hint">
+          Your messages are sent to an AI service and saved to your account
+          until the server restarts.
+        </p>
+        <ChatPanel
+          initialMessages={
+            saved?.messages ?? [{ role: "assistant", content: GREETING }]
+          }
+          send={send}
+        />
         <div className="actions">
           {missing.length > 0 && (
             <p className="warning" role="status">
@@ -70,6 +101,7 @@ export default function DocumentCreator({
           )}
           <button
             type="button"
+            className="secondary"
             disabled={!chosen}
             onClick={() => printAs(fileName(chosen!, draft.values))}
           >
@@ -77,6 +109,9 @@ export default function DocumentCreator({
           </button>
           <p className="hint">
             Choose “Save as PDF” as the destination in the print window.
+          </p>
+          <p className="hint">
+            Documents are drafts. Have a lawyer review them before use.
           </p>
         </div>
       </section>

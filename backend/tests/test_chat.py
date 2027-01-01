@@ -10,6 +10,7 @@ from app.config import REPO_ROOT
 from app.documents import load_documents
 from app.drafting import Turn, allows_skipping, clean, outstanding, turn_model
 from app.main import create_app
+from tests.conftest import sign_up
 
 DOCUMENTS = load_documents(REPO_ROOT / "documents", REPO_ROOT / "catalog.json")
 NDA = DOCUMENTS["mutual-nda"]
@@ -63,6 +64,7 @@ def model_answers(monkeypatch, *answers, error=None) -> list[dict]:
 def post(settings, body=REQUEST, key="test-key"):
     app = create_app(replace(settings, openrouter_api_key=key))
     with TestClient(app) as client:
+        sign_up(client)
         return client.post("/api/chat", json=body)
 
 
@@ -73,6 +75,7 @@ def test_returns_the_reply_and_updates(settings, monkeypatch):
 
     assert response.status_code == 200
     assert response.json() == {
+        "draftId": response.json()["draftId"],
         "reply": "Noted.\n\nWhat next?",
         "document": "pilot",
         "updates": [{"field": "governingLaw", "value": "Delaware"}],

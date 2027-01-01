@@ -4,15 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import type { ChatMessage } from "@/lib/chat";
 
 type Props = {
-  greeting: string;
+  /** The greeting, or a saved conversation. */
+  initialMessages: ChatMessage[];
   /** Sends the conversation so far and resolves to the AI's reply. */
   send: (messages: ChatMessage[]) => Promise<string>;
 };
 
-export default function ChatPanel({ greeting, send }: Props) {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: "assistant", content: greeting },
-  ]);
+export default function ChatPanel({ initialMessages, send }: Props) {
+  const [messages, setMessages] = useState(initialMessages);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
