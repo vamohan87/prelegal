@@ -29,7 +29,7 @@ These are known gaps rather than observed errors.
 - The cover page wording exists in both `NdaDocument.tsx` and `templates/Mutual-NDA-coverpage.md`. Change both together.
 - The build reads `../templates`, so it needs the whole repo, not just `frontend/`.
 
-## PL-4: V1 foundation (1 January 2027)
+## PL-4: V1 foundation (1 January 2027, [PR #5](https://github.com/vamohan87/prelegal/pull/5))
 
 ### Resolved
 
@@ -38,12 +38,14 @@ These are known gaps rather than observed errors.
 | 1 | Static export would not work with the prototype's Next.js config | Reading the Next.js docs | `cacheComponents` and `partialPrefetching` are not supported with `output: "export"` | Removed both | `test_container.py` |
 | 2 | Deprecation warning from the FastAPI test client | `uv run pytest` | Starlette now expects `httpx2` instead of `httpx` | Switched the dev dependency | None |
 | 3 | First container test run was still building after 11 minutes | Watching the run | Probably a slow first download of the base images; not confirmed | Stopped it and rebuilt, which succeeded | None |
+| 4 | Merging PR #5 locally failed with `could not read file '-'` | Running the command | `git merge` does not read a message from standard input with `-F -` | Passed the message with `-m` | Not applicable |
 
 ### Open limitations
 
 - The Windows `.ps1` scripts have not been run; PowerShell was not available.
 - The Linux scripts have only been run on macOS, through the shared `start.sh` and `stop.sh`.
 - `npm run dev` has no way to reach the API. Nothing calls it yet.
+- There is still no CI, so no tests run automatically.
 
 ## Adding an entry
 

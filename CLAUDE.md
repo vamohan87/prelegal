@@ -60,7 +60,15 @@ scripts/stop-windows.ps1
 
 ## State of the code
 
-Prelegal is at an early stage. The only feature is a prototype Mutual NDA creator (Next.js, React, TypeScript): fill in a form, check the preview, and save as PDF through the browser's print window. A FastAPI backend serves it from one Docker container. It has a health check and a SQLite `users` table, but no authentication, AI chat or document saving, and nothing the user types is sent or saved.
+Prelegal is at an early stage. As of 1 January 2027:
+
+| Ticket | Implemented |
+|---|---|
+| PL-2 | Common Paper templates in `templates/` and `catalog.json` |
+| PL-3 | Mutual NDA creator: form, live preview and save as PDF through the browser's print window |
+| PL-4 | V1 foundation: static frontend served by FastAPI in one Docker container, a health check (`/api/health`), a temporary SQLite `users` table and start/stop scripts |
+
+Not yet built: AI chat, the other document types, sign up and sign in, document saving and the color scheme above. Nothing the user types is sent or saved.
 
 ## Commands
 
