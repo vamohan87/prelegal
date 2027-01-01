@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
+  applyUpdates,
   defaultValues,
   documentFileName,
   formatDate,
@@ -47,4 +48,56 @@ test("names the file after the companies", () => {
       parties: [{ ...party, company: "Acme" }, { ...party, company: "Globex" }],
     }),
   ).toBe("Mutual NDA - Acme - Globex");
+});
+
+test("applies changes to one party field without losing the others", () => {
+  const first = applyUpdates({}, { party1: { company: "Acme" } });
+  const second = applyUpdates(first, {
+    governingLaw: "Delaware",
+    jurisdiction: null,
+    party1: { name: "Jane", company: null },
+    party2: { company: "Globex" },
+  });
+
+  expect(second.parties).toEqual([
+    { company: "Acme", name: "Jane", title: "", address: "" },
+    { company: "Globex", name: "", title: "", address: "" },
+  ]);
+  expect(second.governingLaw).toBe("Delaware");
+  expect("jurisdiction" in second).toBe(false);
+  expect(defaultValues.parties[0].company).toBe("");
+});
+
+test("leaves the date and parties unset unless they are changed", () => {
+  const edits = applyUpdates({}, { effectiveDate: null, party1: null });
+
+  expect(edits).toEqual({});
+});
+
+test("empties the fields named in clear", () => {
+  const filled = applyUpdates(
+    {},
+    { governingLaw: "Delaware", party1: { company: "Acme", title: "CEO" } },
+  );
+  const edits = applyUpdates(filled, {
+    clear: ["governingLaw", "effectiveDate", "party1.title"],
+  });
+
+  expect(edits.governingLaw).toBe("");
+  expect(edits.effectiveDate).toBe("");
+  expect(edits.parties![0]).toMatchObject({ company: "Acme", title: "" });
+});
+
+test("prefers a new value over clearing the field", () => {
+  const edits = applyUpdates(
+    {},
+    {
+      governingLaw: "Texas",
+      party2: { name: "Sam" },
+      clear: ["governingLaw", "party2.name"],
+    },
+  );
+
+  expect(edits.governingLaw).toBe("Texas");
+  expect(edits.parties![1].name).toBe("Sam");
 });

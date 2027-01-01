@@ -41,4 +41,5 @@ def test_runs_without_a_frontend_build(settings, tmp_path):
 def test_settings_come_from_the_environment(monkeypatch, tmp_path):
     monkeypatch.setenv("DATABASE_PATH", str(tmp_path / "db"))
     monkeypatch.setenv("STATIC_DIR", str(tmp_path / "static"))
-    assert Settings.from_env() == Settings(tmp_path / "db", tmp_path / "static")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    assert Settings.from_env() == Settings(tmp_path / "db", tmp_path / "static", "test-key")

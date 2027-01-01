@@ -1,17 +1,23 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { postChat, type ChatMessage } from "@/lib/chat";
 import {
+  applyUpdates,
   defaultValues,
   documentFileName,
   missingFields,
   todayIso,
+  type NdaUpdates,
   type NdaValues,
 } from "@/lib/nda";
+import ChatPanel from "./ChatPanel";
 import NdaDocument from "./NdaDocument";
-import NdaForm from "./NdaForm";
 
 const subscribeNever = () => () => {};
+
+const GREETING =
+  "Hello! I can help you draft a Mutual NDA. Who are the two parties, and what is the agreement for?";
 
 // Browsers suggest the page title as the file name when saving as PDF.
 function printAs(fileName: string) {
@@ -42,17 +48,23 @@ export default function NdaCreator({
   };
   const missing = missingFields(values);
 
+  async function send(messages: ChatMessage[]) {
+    const { reply, updates } = await postChat<NdaUpdates>(
+      messages,
+      values,
+      todayIso(),
+    );
+    setEdits((previous) => applyUpdates(previous, updates));
+    return reply;
+  }
+
   return (
     <main>
       <section className="panel">
         <h1>Mutual NDA Creator</h1>
-        <p>Fill in the details, check the preview, then download.</p>
-        <NdaForm
-          values={values}
-          onChange={(changes) =>
-            setEdits((previous) => ({ ...previous, ...changes }))
-          }
-        />
+        <p>Chat with the AI, check the preview, then download.</p>
+        <p className="hint">Your messages are sent to an AI service.</p>
+        <ChatPanel greeting={GREETING} send={send} />
         <div className="actions">
           {missing.length > 0 && (
             <p className="warning" role="status">

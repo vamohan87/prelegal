@@ -44,8 +44,25 @@ These are known gaps rather than observed errors.
 
 - The Windows `.ps1` scripts have not been run; PowerShell was not available.
 - The Linux scripts have only been run on macOS, through the shared `start.sh` and `stop.sh`.
-- `npm run dev` has no way to reach the API. Nothing calls it yet.
+- `npm run dev` had no way to reach the API (resolved in PL-5).
 - There is still no CI, so no tests run automatically.
+
+## PL-5: AI chat for the Mutual NDA (1 January 2027)
+
+### Resolved
+
+| # | Issue | Found by | Cause | Resolution | Regression test |
+|---|---|---|---|---|---|
+| 1 | A filled field could not be cleared through the chat | Code review | `null` and blank both mean "unchanged" | Added a `clear` list to the model's updates | `nda.test.ts`, `test_chat.py` |
+| 2 | One empty reply from the model would make every later message fail | Code review | The reply is sent back as history, which rejects empty messages | Empty replies are replaced on the server | `test_chat.py` |
+
+### Open limitations
+
+- A field cannot be edited by hand; changes go through the chat.
+- The chat and the draft are lost when the page is reloaded.
+- No rate limit or authentication; the port is published on localhost only.
+- The model's answers vary, and no automated test calls it. It was checked by hand in headless Chrome.
+- If Cerebras is unavailable, OpenRouter may use another provider, which has not been tried.
 
 ## Adding an entry
 
