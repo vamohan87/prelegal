@@ -1,0 +1,100 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+This is a SaaS product to allow users to draft legal agreements based on templates in the templates directory. The user can carry out AI chat in order to establish what document they want and how to fill in the fields. The available documents are covered in the catalog.json file in the project root, included here:
+
+@catalog.json
+
+The goal is to support all 11 document types via AI chat, with user authentication and document persistence. So far only the Mutual NDA form is built.
+
+## Development process
+
+When instructed to build a feature:
+
+1. Use your Atlassian tools to read the feature instructions from Jira
+2. Develop the feature - do not skip any step from the feature-dev 7 step process
+3. Thoroughly test the feature with unit tests and integration tests and fix any issues
+4. Submit a PR using your github tools
+
+## AI design
+
+When writing code to make calls to LLMs, use your Cerebras skill to use LiteLLM via OpenRouter to the `openrouter/openai/gpt-oss-120b` model with Cerebras as the inference provider. You should use Structured Outputs so that you can interpret the results and populate fields in the legal document.
+
+There is an `OPENROUTER_API_KEY` in the `.env` file in the project root.
+
+## Technical design
+
+- The entire project should be packaged into a Docker container.
+- The backend should be in `backend/` and be a uv project, using FastAPI.
+- The frontend should be in `frontend/`.
+- The database should use SQLite and be created from scratch each time the Docker container is brought up, allowing for a users table with sign up and sign in.
+- Consider statically building the frontend and serving it via FastAPI, if that will work.
+- Backend available at http://localhost:8000
+
+There should be scripts in `scripts/` for:
+
+```bash
+# Mac
+scripts/start-mac.sh    # Start
+scripts/stop-mac.sh     # Stop
+
+# Linux
+scripts/start-linux.sh
+scripts/stop-linux.sh
+
+# Windows
+scripts/start-windows.ps1
+scripts/stop-windows.ps1
+```
+
+## Color scheme
+
+- Accent Yellow: `#ecad0a`
+- Blue Primary: `#209dd7`
+- Purple Secondary: `#753991` (submit buttons)
+- Dark Navy: `#032147` (headings)
+- Gray Text: `#888888`
+
+## State of the code
+
+Prelegal is at an early stage. The only app is a prototype Mutual NDA creator in `frontend/` (Next.js, React, TypeScript): fill in a form, check the preview, and save as PDF through the browser's print window. There is no backend, and nothing the user types is sent or saved.
+
+## Commands
+
+All run from `frontend/` (Node.js 24.15 or later; there is no root `package.json` and no CI):
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint
+npm test           # Vitest, single run
+npx tsc --noEmit   # type check
+
+npx vitest run src/__tests__/nda.test.ts      # one test file
+npx vitest run -t "formats a date"            # tests matching a name
+```
+
+## Next.js version
+
+Read `frontend/AGENTS.md` before writing Next.js code: this version differs from what you may know, and its docs are in `frontend/node_modules/next/dist/docs/`.
+
+## Architecture
+
+- `frontend/src/app/page.tsx` is a server component that reads `../templates/Mutual-NDA.md` at build time, converts it to HTML with `marked`, and passes it to the client component `NdaCreator`. The build therefore needs the whole repo, not just `frontend/`. The HTML is injected with `dangerouslySetInnerHTML`, which is safe only because it comes from a file in this repo. Never route user input through it.
+- `NdaCreator` owns the state. It stores only the user's edits and merges them over `defaultValues` on each render. The effective date defaults to today via `useSyncExternalStore`, so the prerendered page has no date and there is no hydration mismatch.
+- `NdaForm` (inputs) and `NdaDocument` (preview, which is also what gets printed) are driven by the same `NdaValues`. Pure logic (formatting, the blank-field list, the PDF file name) is in `src/lib/nda.ts`.
+- The PDF is `window.print()`, so its layout is controlled by the CSS in `app/globals.css`. `document.title` is changed temporarily to set the suggested file name.
+
+## Templates
+
+- `templates/` holds Common Paper agreements under CC BY 4.0 (the rest of the repo is MIT). Keep the attribution, including in generated documents. `catalog.json` at the root lists each template with a name and description.
+- The cover page wording is duplicated in `frontend/src/components/NdaDocument.tsx` and `templates/Mutual-NDA-coverpage.md`. Change both together.
+- The Standard Terms version cited on the cover page must match the one in `templates/Mutual-NDA.md` (currently 1.1).
+
+## Debug log
+
+`debug.md` records issues found while building, plus known gaps in testing. When you fix a bug, add a row as described at the end of that file.
